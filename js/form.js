@@ -1,21 +1,11 @@
 /* ==========================================================================
-   Bawing Travels - Trip Inquiry Form JavaScript
-   Handles client-side validation and demo submission for #tripInquiryForm.
+   Bawing Travels - Form Validation JavaScript
+   Handles client-side validation and demo submission for:
+   1. #tripInquiryForm (index.html)
+   2. #contactForm (pages/contact.html)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
-  const tripInquiryForm = document.getElementById("tripInquiryForm");
-  const tripInquirySuccess = document.getElementById("tripInquirySuccess");
-
-  if (!tripInquiryForm) {
-    return;
-  }
-
-  const fullNameInput = document.getElementById("fullName");
-  const emailInput = document.getElementById("emailAddress");
-  const countrySelect = document.getElementById("country");
-  const travelersSelect = document.getElementById("travelers");
-
   const showFieldError = function (field, errorId, message) {
     const errorEl = document.getElementById(errorId);
     field.classList.add("is-invalid");
@@ -40,81 +30,159 @@ document.addEventListener("DOMContentLoaded", function () {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
   };
 
-  const validateForm = function () {
-    let firstInvalidField = null;
-
-    // Full Name
-    if (!fullNameInput.value.trim()) {
-      showFieldError(fullNameInput, "fullNameError", "Please enter your full name.");
-      firstInvalidField = firstInvalidField || fullNameInput;
-    } else {
-      clearFieldError(fullNameInput, "fullNameError");
-    }
-
-    // Email Address
-    const emailValue = emailInput.value.trim();
-    if (!emailValue) {
-      showFieldError(emailInput, "emailAddressError", "Please enter your email address.");
-      firstInvalidField = firstInvalidField || emailInput;
-    } else if (!isValidEmail(emailValue)) {
-      showFieldError(emailInput, "emailAddressError", "Please enter a valid email address (e.g., name@example.com).");
-      firstInvalidField = firstInvalidField || emailInput;
-    } else {
-      clearFieldError(emailInput, "emailAddressError");
-    }
-
-    // Country
-    if (!countrySelect.value) {
-      showFieldError(countrySelect, "countryError", "Please select your country.");
-      firstInvalidField = firstInvalidField || countrySelect;
-    } else {
-      clearFieldError(countrySelect, "countryError");
-    }
-
-    // Number of Travelers
-    if (!travelersSelect.value) {
-      showFieldError(travelersSelect, "travelersError", "Please select the number of travelers.");
-      firstInvalidField = firstInvalidField || travelersSelect;
-    } else {
-      clearFieldError(travelersSelect, "travelersError");
-    }
-
-    return firstInvalidField;
-  };
-
-  // Clear errors as user updates fields
-  [
-    { el: fullNameInput, errorId: "fullNameError", evt: "input" },
-    { el: emailInput, errorId: "emailAddressError", evt: "input" },
-    { el: countrySelect, errorId: "countryError", evt: "change" },
-    { el: travelersSelect, errorId: "travelersError", evt: "change" }
-  ].forEach(function (item) {
-    if (item.el) {
-      item.el.addEventListener(item.evt, function () {
-        clearFieldError(item.el, item.errorId);
-      });
-    }
-  });
-
-  tripInquiryForm.addEventListener("submit", function (event) {
-    // Always prevent real form submission (no backend/API yet)
-    event.preventDefault();
-
-    if (tripInquirySuccess) {
-      tripInquirySuccess.classList.add("d-none");
-    }
-
-    const firstInvalidField = validateForm();
-    if (firstInvalidField) {
-      firstInvalidField.focus();
+  // Helper to attach live error clearing + submit validation to any form
+  const setupDemoForm = function (formEl, successEl, fieldsConfig) {
+    if (!formEl) {
       return;
     }
 
-    // Show front-end demo success alert and reset inputs
-    if (tripInquirySuccess) {
-      tripInquirySuccess.classList.remove("d-none");
-      tripInquirySuccess.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    }
-    tripInquiryForm.reset();
-  });
+    fieldsConfig.forEach(function (item) {
+      if (item.el) {
+        item.el.addEventListener(item.evt, function () {
+          clearFieldError(item.el, item.errorId);
+        });
+      }
+    });
+
+    formEl.addEventListener("submit", function (event) {
+      // Always prevent real form submission (no backend/API connected)
+      event.preventDefault();
+
+      if (successEl) {
+        successEl.classList.add("d-none");
+      }
+
+      let firstInvalidField = null;
+      fieldsConfig.forEach(function (item) {
+        if (!item.el) {
+          return;
+        }
+        const errorMessage = item.validate(item.el.value);
+        if (errorMessage) {
+          showFieldError(item.el, item.errorId, errorMessage);
+          firstInvalidField = firstInvalidField || item.el;
+        } else {
+          clearFieldError(item.el, item.errorId);
+        }
+      });
+
+      if (firstInvalidField) {
+        firstInvalidField.focus();
+        return;
+      }
+
+      // Show front-end demo success alert and reset inputs
+      if (successEl) {
+        successEl.classList.remove("d-none");
+        successEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      formEl.reset();
+    });
+  };
+
+  // 1. Homepage Plan Your Trip Form (#tripInquiryForm)
+  const tripInquiryForm = document.getElementById("tripInquiryForm");
+  if (tripInquiryForm) {
+    setupDemoForm(
+      tripInquiryForm,
+      document.getElementById("tripInquirySuccess"),
+      [
+        {
+          el: document.getElementById("fullName"),
+          errorId: "fullNameError",
+          evt: "input",
+          validate: function (val) {
+            return val.trim() ? "" : "Please enter your full name.";
+          }
+        },
+        {
+          el: document.getElementById("emailAddress"),
+          errorId: "emailAddressError",
+          evt: "input",
+          validate: function (val) {
+            const trimmed = val.trim();
+            if (!trimmed) {
+              return "Please enter your email address.";
+            }
+            return isValidEmail(trimmed)
+              ? ""
+              : "Please enter a valid email address (e.g., name@example.com).";
+          }
+        },
+        {
+          el: document.getElementById("country"),
+          errorId: "countryError",
+          evt: "change",
+          validate: function (val) {
+            return val ? "" : "Please select your country.";
+          }
+        },
+        {
+          el: document.getElementById("travelers"),
+          errorId: "travelersError",
+          evt: "change",
+          validate: function (val) {
+            return val ? "" : "Please select the number of travelers.";
+          }
+        }
+      ]
+    );
+  }
+
+  // 2. Contact Us Page Form (#contactForm)
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    setupDemoForm(
+      contactForm,
+      document.getElementById("contactFormSuccess"),
+      [
+        {
+          el: document.getElementById("contactFullName"),
+          errorId: "contactFullNameError",
+          evt: "input",
+          validate: function (val) {
+            return val.trim() ? "" : "Please enter your full name.";
+          }
+        },
+        {
+          el: document.getElementById("contactEmail"),
+          errorId: "contactEmailError",
+          evt: "input",
+          validate: function (val) {
+            const trimmed = val.trim();
+            if (!trimmed) {
+              return "Please enter your email address.";
+            }
+            return isValidEmail(trimmed)
+              ? ""
+              : "Please enter a valid email address (e.g., name@example.com).";
+          }
+        },
+        {
+          el: document.getElementById("contactSubject"),
+          errorId: "contactSubjectError",
+          evt: "input",
+          validate: function (val) {
+            return val.trim() ? "" : "Please enter a subject for your message.";
+          }
+        },
+        {
+          el: document.getElementById("contactDestination"),
+          errorId: "contactDestinationError",
+          evt: "change",
+          validate: function (val) {
+            return val ? "" : "Please select a travel destination.";
+          }
+        },
+        {
+          el: document.getElementById("contactMessage"),
+          errorId: "contactMessageError",
+          evt: "input",
+          validate: function (val) {
+            return val.trim() ? "" : "Please enter your message.";
+          }
+        }
+      ]
+    );
+  }
 });
