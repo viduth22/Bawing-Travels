@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Bawing Travels - Tour Detail Page Styles (pages/tours/*.html)
+   Requires css/style.css to be loaded first for shared variables & base styles.
+   ========================================================================== */
+
+.tour-hero-section {
+  min-height: 70vh;
+  padding: 8.5rem 0 4.5rem;
+  background: linear-gradient(135deg, var(--bt-green-dark) 0%, var(--bt-green) 100%);
+}
+
+@media (max-width: 575.98px) {
+  .tour-hero-section {
+    min-height: auto;
+    padding: 7rem 0 3.5rem;
+  }
+
+  .btn-hero-primary,
+  .btn-hero-secondary,
+  .btn-tour-outline,
+  .btn-inquiry-submit {
+    min-height: 46px;
+  }
+}
+
+.tour-breadcrumb .breadcrumb-item,
+.tour-breadcrumb .breadcrumb-item a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+}
+
+.tour-breadcrumb .breadcrumb-item a:hover,
+.tour-breadcrumb .breadcrumb-item a:focus-visible {
+  color: var(--bt-gold);
+}
+
+.tour-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tour-breadcrumb .breadcrumb-item.active {
+  color: var(--bt-gold);
+}
+
+.tour-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  background-color: rgba(9, 39, 29, 0.72);
+  border: 1px solid rgba(212, 162, 76, 0.45);
+  backdrop-filter: blur(6px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bt-white);
+}
+
+.tour-hero-pill .bi {
+  color: var(--bt-gold);
+}
+
+.tour-hero-title {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(2.2rem, 4.5vw, 3.75rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--bt-white);
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.tour-hero-subtitle {
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 40rem;
+  margin-bottom: 1.85rem;
+}
+
+.tour-detail-block {
+  padding-bottom: 2.75rem;
+  margin-bottom: 2.75rem;
+  border-bottom: 1px solid rgba(15, 61, 46, 0.1);
+}
+
+.tour-section-title {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 1rem;
+}
+
+.tour-body-text {
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: var(--bt-muted);
+}
+
+/* Highlights Chips */
+.highlight-chip {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(212, 162, 76, 0.25);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bt-green-dark);
+}
+
+.highlight-chip .bi {
+  color: var(--bt-gold);
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+/* Day-by-Day Itinerary Cards */
+.itinerary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.itinerary-day-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.4rem 1.5rem;
+  border-radius: 16px;
+  background-color: var(--bt-white);
+  border: 1px solid rgba(15, 61, 46, 0.1);
+  border-left: 4px solid var(--bt-gold);
+  box-shadow: 0 8px 22px rgba(15, 61, 46, 0.04);
+}
+
+@media (min-width: 576px) {
+  .itinerary-day-card {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+}
+
+.itinerary-day-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  background-color: var(--bt-green);
+  color: var(--bt-gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  align-self: flex-start;
+}
+
+.itinerary-day-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.45rem;
+}
+
+.itinerary-day-desc {
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}
+
+/* Inclusions & Travel Tips Cards */
+.inclusion-card {
+  height: 100%;
+  padding: 1.6rem;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 61, 46, 0.1);
+}
+
+.inclusion-card-yes {
+  background-color: #f3f9f6;
+  border-color: rgba(15, 61, 46, 0.18);
+}
+
+.inclusion-card-no {
+  background-color: var(--bt-cream);
+  border-color: rgba(212, 162, 76, 0.28);
+}
+
+.inclusion-card-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.inclusion-card-yes .inclusion-card-title .bi {
+  color: var(--bt-green);
+}
+
+.inclusion-card-no .inclusion-card-title .bi {
+  color: var(--bt-gold);
+}
+
+.inclusion-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--bt-charcoal);
+}
+
+.inclusion-list li + li {
+  margin-top: 0.65rem;
+}
+
+.inclusion-card-yes .inclusion-list .bi {
+  color: var(--bt-green);
+  font-size: 1.05rem;
+  margin-top: 0.1rem;
+}
+
+.inclusion-card-no .inclusion-list .bi {
+  color: var(--bt-muted);
+  font-size: 1.05rem;
+  margin-top: 0.1rem;
+}
+
+/* Sticky Summary Sidebar */
+.tour-summary-card {
+  padding: 2rem;
+  border-radius: 20px;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(15, 61, 46, 0.1);
+  border-top: 4px solid var(--bt-gold);
+  box-shadow: 0 14px 36px rgba(15, 61, 46, 0.08);
+}
+
+@media (min-width: 992px) {
+  .tour-summary-card {
+    position: sticky;
+    top: 96px;
+  }
+}
+
+.tour-summary-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 1.25rem;
+}
+
+.tour-summary-meta li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(15, 61, 46, 0.08);
+}
+
+.tour-summary-meta li:last-child {
+  border-bottom: 0;
+}
+
+.tour-summary-meta .bi {
+  color: var(--bt-gold);
+  font-size: 1.15rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.meta-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+.meta-value {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--bt-green-dark);
+}
+
+.tour-summary-note {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--bt-muted);
+}
+
+/* Tour Gallery */
+.tour-gallery-card {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  height: 250px;
+  background-color: var(--bt-green-dark);
+  box-shadow: 0 10px 26px rgba(15, 61, 46, 0.09);
+}
+
+.tour-gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tour-gallery-card:hover .tour-gallery-img {
+  transform: scale(1.07);
+}
+
+.tour-gallery-caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 1.1rem 0.9rem;
+  background: linear-gradient(180deg, rgba(9, 39, 29, 0) 0%, rgba(9, 39, 29, 0.85) 100%);
+  color: var(--bt-white);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Tour Questions Contact Box */
+.tour-questions-box {
+  padding: 2rem 2.25rem;
+  border-radius: 18px;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(15, 61, 46, 0.1);
+}
+
+.tour-questions-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.4rem;
+}
+
+.tour-questions-text {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--bt-muted);
+}
+
+/* Travel Tips Cards */
+.travel-tip-card {
+  height: 100%;
+  padding: 1.75rem 1.6rem;
+  border-radius: 16px;
+  background-color: var(--bt-white);
+  border: 1px solid rgba(15, 61, 46, 0.08);
+  box-shadow: 0 10px 26px rgba(15, 61, 46, 0.05);
+  transition: transform var(--bt-transition), box-shadow var(--bt-transition), border-color var(--bt-transition);
+}
+
+.travel-tip-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(212, 162, 76, 0.45);
+  box-shadow: 0 16px 34px rgba(15, 61, 46, 0.1);
+}
+
+.travel-tip-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(212, 162, 76, 0.3);
+  color: var(--bt-green);
+  font-size: 1.45rem;
+  margin-bottom: 1.1rem;
+  transition: background-color var(--bt-transition), color var(--bt-transition), border-color var(--bt-transition);
+}
+
+.travel-tip-card:hover .travel-tip-icon {
+  background-color: var(--bt-green);
+  border-color: var(--bt-green);
+  color: var(--bt-gold);
+}
+
+.travel-tip-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.5rem;
+}
+
+.travel-tip-desc {
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}

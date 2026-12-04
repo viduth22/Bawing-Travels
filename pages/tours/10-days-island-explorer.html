@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="10 Days Island Explorer with Bawing Travels - Discover Negombo, Sigiriya, Kandy, Ella, Yala, Galle, and Mirissa on a private customized tour of Sri Lanka.">
+  <title>10 Days Island Explorer | Bawing Travels</title>
+
+  <!-- Google Fonts: Playfair Display (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheets (two levels up from pages/tours/) -->
+  <link rel="stylesheet" href="../../css/style.css">
+  <link rel="stylesheet" href="../../css/tours.css">
+</head>
+<body>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-overlay" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand d-flex flex-column" href="../../index.html" aria-label="Bawing Travels Home">
+          <span class="brand-name">Bawing Travels</span>
+          <span class="brand-tagline">Sri Lanka</span>
+        </a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu" aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link" href="../../index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="../../index.html#popular-tours">Tours</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../index.html#destinations">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../../index.html#why-choose-bawing-travels">Experiences</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../about.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="../contact.html">Contact</a>
+            </li>
+            <li class="nav-item mt-2 mt-lg-0 ms-lg-3">
+              <a class="btn btn-nav-cta" href="../../index.html#plan-your-trip">Plan Your Trip</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- ==================== 1. TOUR HERO SECTION ==================== -->
+    <section class="tour-hero-section position-relative d-flex align-items-end text-white overflow-hidden" aria-label="10 Days Island Explorer overview">
+      <img
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_beach_Sri_Lanka_(29959458812).jpg?width=1920"
+        alt="Aerial view of palm-fringed tropical coastline and turquoise waters in southern Sri Lanka"
+        class="hero-bg-image"
+      >
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container position-relative hero-content-wrapper">
+        <!-- Breadcrumb Navigation -->
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb tour-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="../../index.html#popular-tours">Tours</a></li>
+            <li class="breadcrumb-item active" aria-current="page">10 Days Island Explorer</li>
+          </ol>
+        </nav>
+
+        <div class="row">
+          <div class="col-lg-10">
+            <!-- Key Tour Metadata Badges -->
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="tour-hero-pill">
+                <i class="bi bi-clock me-1" aria-hidden="true"></i>
+                10 Days / 9 Nights
+              </span>
+              <span class="tour-hero-pill">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                Negombo &bull; Sigiriya &bull; Kandy &bull; Ella &bull; Yala &bull; Galle &bull; Mirissa
+              </span>
+              <span class="tour-hero-pill">
+                <i class="bi bi-compass-fill me-1" aria-hidden="true"></i>
+                Island Explorer
+              </span>
+            </div>
+
+            <h1 class="tour-hero-title">10 Days Island Explorer</h1>
+            <p class="tour-hero-subtitle">
+              Discover the best of Sri Lanka on this 10-day island adventure, combining ancient heritage, beautiful hill country, wildlife experiences, and relaxing southern beaches.
+            </p>
+
+            <div class="d-grid d-sm-flex flex-wrap gap-3">
+              <a href="../../index.html#plan-your-trip" class="btn btn-hero-primary">
+                Plan This Trip
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="#tour-itinerary" class="btn btn-hero-secondary">
+                View Day-by-Day Itinerary
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2–5. TOUR DETAILS & STICKY SIDEBAR ==================== -->
+    <section class="section-padding bg-white">
+      <div class="container">
+        <div class="row g-4 g-lg-5 align-items-start">
+
+          <!-- Left Main Column: Overview, Highlights, Itinerary -->
+          <div class="col-12 col-lg-8">
+
+            <!-- 2. Tour Overview -->
+            <section id="tour-overview" class="tour-detail-block" aria-labelledby="overview-heading">
+              <p class="section-eyebrow mb-2">TOUR OVERVIEW</p>
+              <h2 id="overview-heading" class="tour-section-title">The Complete Sri Lankan Island Experience</h2>
+              <p class="tour-body-text">
+                Crafted for travelers who want to experience every side of the island without rushing, the <strong>10 Days Island Explorer</strong> brings together Sri Lanka's ancient Cultural Triangle, misty central highlands, wild national parks, historic coastal fortresses, and palm-lined southern beaches.
+              </p>
+              <p class="tour-body-text mb-0">
+                Beginning along the welcoming coast of Negombo and looping through Sigiriya, Kandy, Ella, Yala, Galle, and Mirissa, this private journey offers plenty of breathing room to enjoy local culture, scenic mountain landscapes, wildlife safaris, and ocean relaxation&mdash;tailored to your pace with Bawing Travels.
+              </p>
+            </section>
+
+            <!-- 4. Tour Highlights -->
+            <section id="tour-highlights" class="tour-detail-block" aria-labelledby="highlights-heading">
+              <p class="section-eyebrow mb-2">EXPERIENCES ALONG THE WAY</p>
+              <h2 id="highlights-heading" class="tour-section-title">Tour Highlights</h2>
+              <div class="row g-3 mt-1">
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Sigiriya Rock Fortress</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Temple of the Tooth Relic</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Scenic Hill Country</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Nine Arch Bridge, Ella</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Little Adam's Peak</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Yala Wildlife Safari</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Historic Galle Fort</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Mirissa Beach Atmosphere</span>
+                  </div>
+                </div>
+                <div class="col-12 col-sm-6 col-md-4">
+                  <div class="highlight-chip">
+                    <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                    <span>Coastal Negombo Welcome</span>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 5. Day-by-Day Itinerary -->
+            <section id="tour-itinerary" class="tour-detail-block border-bottom-0 pb-0 mb-0" aria-labelledby="itinerary-heading">
+              <p class="section-eyebrow mb-2">SUGGESTED ROUTE</p>
+              <h2 id="itinerary-heading" class="tour-section-title">Day-by-Day Itinerary</h2>
+              <p class="tour-body-text mb-4">
+                This suggested 10-day itinerary can be customized around your flight schedule, preferred pace, and personal interests.
+              </p>
+
+              <div class="itinerary-list">
+
+                <!-- Day 1 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 1</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 1 &ndash; Arrival in Sri Lanka</h3>
+                    <p class="itinerary-day-desc">
+                      Arrive at the airport, where your Bawing Travels driver will greet you for your private transfer to Negombo. Settle in, unwind after your flight, and enjoy the relaxed coastal atmosphere.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 2 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 2</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 2 &ndash; Negombo to Sigiriya</h3>
+                    <p class="itinerary-day-desc">
+                      Travel inland from the coast toward Sigiriya. Take in Sri Lanka's scenic countryside, lush palms, and village landscapes along the way before relaxing at your accommodation.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 3 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 3</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 3 &ndash; Explore Sigiriya</h3>
+                    <p class="itinerary-day-desc">
+                      Visit the famous Sigiriya Rock Fortress and explore the surrounding cultural attractions. Spend the day experiencing authentic local Sri Lankan culture and ancient heritage.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 4 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 4</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 4 &ndash; Sigiriya to Kandy</h3>
+                    <p class="itinerary-day-desc">
+                      Journey south into the historic hill capital of Kandy. Visit the revered Temple of the Sacred Tooth Relic and explore Kandy city and its scenic surroundings.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 5 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 5</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 5 &ndash; Kandy to Ella</h3>
+                    <p class="itinerary-day-desc">
+                      Enjoy a scenic journey through Sri Lanka's emerald tea estates and misty mountains toward Ella. Take in the beauty of the hill country before relaxing in Ella's tranquil highland setting.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 6 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 6</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 6 &ndash; Explore Ella</h3>
+                    <p class="itinerary-day-desc">
+                      Spend a full day discovering Ella's signature landmarks. Visit the iconic Nine Arch Bridge, hike up Little Adam's Peak, and enjoy sweeping mountain views over the valleys.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 7 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 7</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 7 &ndash; Ella to Yala</h3>
+                    <p class="itinerary-day-desc">
+                      Descend from the highlands toward Yala, enjoying the changing natural scenery along the route. Arrive and relax at your accommodation ahead of your wildlife safari adventure.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 8 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 8</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 8 &ndash; Yala Wildlife Safari</h3>
+                    <p class="itinerary-day-desc">
+                      Experience a memorable safari at Yala National Park, observing Sri Lankan wildlife in its natural habitat&mdash;from elephants and spotted deer to native birds and leopards&mdash;before returning to your accommodation.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 9 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 9</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 9 &ndash; Yala to Galle and Mirissa</h3>
+                    <p class="itinerary-day-desc">
+                      Travel along Sri Lanka's sunny southern coast to explore the historic ramparts and streets of Galle Fort, then continue to Mirissa to unwind and enjoy the tropical beach atmosphere.
+                    </p>
+                  </div>
+                </article>
+
+                <!-- Day 10 -->
+                <article class="itinerary-day-card">
+                  <span class="itinerary-day-badge">Day 10</span>
+                  <div class="itinerary-day-content">
+                    <h3 class="itinerary-day-title">Day 10 &ndash; Departure</h3>
+                    <p class="itinerary-day-desc">
+                      Enjoy breakfast by the coast before your private transfer to the airport or your preferred drop-off location, concluding your 10-day Sri Lankan island adventure.
+                    </p>
+                  </div>
+                </article>
+
+              </div>
+            </section>
+
+          </div>
+
+          <!-- 3. Right Sticky Summary Card -->
+          <aside class="col-12 col-lg-4" aria-label="Tour summary and quick booking">
+            <div class="tour-summary-card">
+              <p class="section-eyebrow mb-2">TOUR SUMMARY</p>
+              <h2 class="tour-summary-title">10 Days Island Explorer</h2>
+
+              <ul class="list-unstyled tour-summary-meta mb-4">
+                <li>
+                  <i class="bi bi-clock" aria-hidden="true"></i>
+                  <div>
+                    <span class="meta-label">Duration</span>
+                    <span class="meta-value">10 Days / 9 Nights</span>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  <div>
+                    <span class="meta-label">Locations</span>
+                    <span class="meta-value">Negombo, Sigiriya, Kandy, Ella, Yala, Galle, Mirissa</span>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-compass" aria-hidden="true"></i>
+                  <div>
+                    <span class="meta-label">Category</span>
+                    <span class="meta-value">Island Explorer</span>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-car-front" aria-hidden="true"></i>
+                  <div>
+                    <span class="meta-label">Travel Style</span>
+                    <span class="meta-value">Private &amp; Customizable Tour</span>
+                  </div>
+                </li>
+              </ul>
+
+              <div class="d-grid gap-2">
+                <a href="../../index.html#plan-your-trip" class="btn btn-inquiry-submit">
+                  Plan This Trip
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </a>
+                <a href="#tour-cta" class="btn btn-tour-outline">
+                  Ask About This Tour
+                </a>
+              </div>
+
+              <p class="tour-summary-note mt-3 mb-0">
+                Tell us your travel dates and preferred pace&mdash;we will tailor this island-wide route around your schedule.
+              </p>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TOUR IMAGE GALLERY ==================== -->
+    <section id="tour-gallery" class="section-padding section-cream" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">VISUAL JOURNEY</p>
+          <h2 id="gallery-heading" class="section-heading">Tour Gallery</h2>
+          <p class="section-subtitle">
+            Explore the ancient fortresses, sacred temples, misty mountains, wildlife parks, and southern beaches on this 10-day route.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-sm-6 col-lg-4">
+            <figure class="tour-gallery-card mb-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya.jpg?width=900"
+                alt="Sigiriya Lion Rock fortress rising above lush forest in central Sri Lanka"
+                class="tour-gallery-img"
+                loading="lazy"
+              >
+              <figcaption class="tour-gallery-caption">Sigiriya Rock Fortress</figcaption>
+            </figure>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <figure class="tour-gallery-card mb-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_the_Tooth_Kandy.jpg?width=900"
+                alt="Inside the sacred Temple of the Tooth Relic in Kandy, Sri Lanka"
+                class="tour-gallery-img"
+                loading="lazy"
+              >
+              <figcaption class="tour-gallery-caption">Kandy &amp; Temple of the Tooth</figcaption>
+            </figure>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <figure class="tour-gallery-card mb-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Nine_Arch_Bridge_Ella.jpg?width=900"
+                alt="Nine Arch Bridge surrounded by lush green mountains and tea estates in Ella"
+                class="tour-gallery-img"
+                loading="lazy"
+              >
+              <figcaption class="tour-gallery-caption">Ella Hill Country</figcaption>
+            </figure>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <figure class="tour-gallery-card mb-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_in_Yala_National_Park.jpg?width=900"
+                alt="Sri Lankan leopard resting in its natural habitat in Yala National Park"
+                class="tour-gallery-img"
+                loading="lazy"
+              >
+              <figcaption class="tour-gallery-caption">Yala Wildlife Safari</figcaption>
+            </figure>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <figure class="tour-gallery-card mb-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Lighthouse_Galle,_Sri_Lanka.jpg?width=900"
+                alt="Historic white lighthouse and palm trees inside Galle Fort on Sri Lanka's southern coast"
+                class="tour-gallery-img"
+                loading="lazy"
+              >
+              <figcaption class="tour-gallery-caption">Historic Galle Fort</figcaption>
+            </figure>
+          </div>
+
+          <div class="col-12 col-sm-6 col-lg-4">
+            <figure class="tour-gallery-card mb-0">
+              <img
+                src="https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_Beach_Sri_Lanka.jpg?width=900"
+                alt="Golden sandy shoreline and turquoise ocean waves at Mirissa Beach, Sri Lanka"
+                class="tour-gallery-img"
+                loading="lazy"
+              >
+              <figcaption class="tour-gallery-caption">Mirissa Beach</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. TRAVEL TIPS & THINGS TO KNOW ==================== -->
+    <section id="travel-tips" class="section-padding bg-white pb-4" aria-labelledby="travel-tips-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">TRAVEL TIPS</p>
+          <h2 id="travel-tips-heading" class="section-heading">Travel Tips &amp; Things to Know</h2>
+          <p class="section-subtitle">
+            Practical preparation tips for traveling across Sri Lanka's varied climates, heritage sites, parks, and beaches.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Card 1: Preparation & Packing -->
+          <div class="col-12 col-md-6">
+            <div class="inclusion-card inclusion-card-yes">
+              <h3 class="inclusion-card-title">
+                <i class="bi bi-bag-check-fill me-2" aria-hidden="true"></i>
+                Before You Travel
+              </h3>
+              <ul class="list-unstyled inclusion-list mb-0">
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Pack suitable clothing for different climates&mdash;light, breathable layers for the coast and warm layers for cool evenings in Ella.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Bring comfortable walking shoes for climbing Sigiriya, hiking Little Adam's Peak, and exploring Galle Fort.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Carry sun protection (hat, sunglasses, sunscreen) and insect repellent for outdoor excursions and safaris.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Prepare local currency (Sri Lankan Rupees) alongside your payment cards for small shops, markets, and local purchases.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Card 2: Culture, Wildlife & Journey Etiquette -->
+          <div class="col-12 col-md-6">
+            <div class="inclusion-card inclusion-card-no">
+              <h3 class="inclusion-card-title">
+                <i class="bi bi-compass-fill me-2" aria-hidden="true"></i>
+                During Your Journey
+              </h3>
+              <ul class="list-unstyled inclusion-list mb-0">
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Follow temple etiquette and cultural respect by covering shoulders and knees and removing shoes at sacred sites.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Observe wildlife safety and national park rules in Yala, keeping a respectful distance and following guide instructions.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Keep enough time for scenic journeys, especially along winding hill-country roads between Kandy, Ella, and the south coast.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2" aria-hidden="true"></i>
+                  <span>Respect the environment by avoiding littering and using reusable bottles across beaches, parks, and mountain trails.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CALL-TO-ACTION SECTION ==================== -->
+    <section id="tour-cta" class="section-padding bg-white" aria-labelledby="tour-cta-heading">
+      <div class="container">
+        <div class="contact-cta-banner text-center text-white position-relative overflow-hidden">
+          <div class="position-relative contact-cta-inner mx-auto">
+            <p class="section-eyebrow mb-2">10 DAYS / 9 NIGHTS</p>
+            <h2 id="tour-cta-heading" class="contact-cta-title">
+              Ready to Explore Sri Lanka?
+            </h2>
+            <p class="contact-cta-text">
+              Tell us your travel dates and preferences and we'll help you create a memorable island-wide journey.
+            </p>
+            <div class="d-grid d-sm-flex flex-wrap justify-content-center gap-3">
+              <a href="../../index.html#plan-your-trip" class="btn btn-hero-primary">
+                Plan This Trip
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="../../index.html#footer-contact" class="btn btn-hero-secondary">
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="site-footer text-light mt-auto">
+    <div class="container py-5">
+      <div class="row g-4 g-lg-5">
+
+        <!-- Column 1: Brand & Socials -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="../../index.html" class="footer-brand d-inline-flex flex-column text-decoration-none mb-3" aria-label="Bawing Travels Home">
+            <span class="footer-brand-name">Bawing Travels</span>
+            <span class="footer-brand-tagline">SRI LANKA</span>
+          </a>
+          <p class="footer-description">
+            Discover Sri Lanka with local expertise, comfortable travel and memorable experiences.
+          </p>
+
+          <!-- Social Media Links (Placeholder # URLs until official links are added) -->
+          <div class="d-flex align-items-center gap-2 mb-3" aria-label="Social media links">
+            <a href="#" class="footer-social-link" aria-label="Facebook (placeholder link)">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="Instagram (placeholder link)">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="TikTok (placeholder link)">
+              <i class="bi bi-tiktok" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="YouTube (placeholder link)">
+              <i class="bi bi-youtube" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <a
+            href="https://www.tripadvisor.com/Attraction_Review-g499081-d33040675-Reviews-Bawing_Travels-Wadduwa_Western_Province.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-tripadvisor-link"
+          >
+            <i class="bi bi-patch-check-fill me-2" aria-hidden="true"></i>
+            View us on Tripadvisor
+            <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Column 2: Explore -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="../../index.html">Home</a></li>
+            <li><a href="../../index.html#popular-tours">Tours</a></li>
+            <li><a href="../../index.html#destinations">Destinations</a></li>
+            <li><a href="../../index.html#why-choose-bawing-travels">Experiences</a></li>
+            <li><a href="../about.html">About Us</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Popular Destinations -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3 class="footer-heading">Popular Destinations</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="../destinations/sigiriya.html">Sigiriya</a></li>
+            <li><a href="../destinations/kandy.html">Kandy</a></li>
+            <li><a href="../destinations/ella.html">Ella</a></li>
+            <li><a href="../destinations/galle.html">Galle</a></li>
+            <li><a href="../../index.html#destinations">Yala</a></li>
+            <li><a href="../../index.html#destinations">Mirissa</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div class="col-12 col-md-6 col-lg-3" id="footer-contact">
+          <h3 class="footer-heading">Contact Bawing Travels</h3>
+          <ul class="list-unstyled footer-contact-list mb-3">
+            <li>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <span>Your Email Here</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <span>Your Phone Number</span>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span>Wadduwa, Sri Lanka</span>
+            </li>
+          </ul>
+
+          <button
+            type="button"
+            class="btn btn-footer-whatsapp"
+            aria-label="Chat on WhatsApp (business WhatsApp number to be added)"
+            title="Add your official WhatsApp number here later"
+          >
+            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+            Chat on WhatsApp
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+          <p class="mb-0">
+            &copy; <span id="current-year">2026</span> Bawing Travels. All rights reserved.
+          </p>
+          <p class="mb-0 footer-tagline-bottom">
+            Made for exploring Sri Lanka.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JavaScript (two levels up from pages/tours/) -->
+  <script src="../../js/main.js"></script>
+  <script src="../../js/tours.js"></script>
+</body>
+</html>

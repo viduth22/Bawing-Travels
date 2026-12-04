@@ -1,0 +1,1453 @@
+/* ==========================================================================
+   Bawing Travels - Main Stylesheet
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS Variables (Brand Palette & Typography)
+   Easily adjust the brand theme in one place.
+   -------------------------------------------------------------------------- */
+:root {
+  --bt-green: #0f3d2e;         /* Deep tropical green */
+  --bt-green-dark: #09271d;    /* Deeper rainforest green */
+  --bt-gold: #d4a24c;          /* Warm sand / gold accent */
+  --bt-gold-hover: #e0b363;    /* Lighter gold on hover */
+  --bt-white: #ffffff;
+  --bt-cream: #faf8f4;
+  --bt-charcoal: #1f2623;      /* Dark charcoal body text */
+  --bt-muted: #5c6662;
+
+  --bt-font-heading: "Playfair Display", Georgia, serif;
+  --bt-font-body: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --bt-transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* --------------------------------------------------------------------------
+   2. Base & Layout Styles
+   -------------------------------------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--bt-font-body);
+  color: var(--bt-charcoal);
+  background-color: var(--bt-white);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   3. Homepage Overlay Navbar (Transparent over Hero -> Solid on Scroll)
+   -------------------------------------------------------------------------- */
+.navbar-overlay {
+  padding: 1.1rem 0;
+  background: linear-gradient(180deg, rgba(9, 39, 29, 0.55) 0%, rgba(9, 39, 29, 0) 100%);
+  transition: background-color var(--bt-transition), padding var(--bt-transition), box-shadow var(--bt-transition);
+}
+
+/* Brand Text Logo */
+.navbar-overlay .brand-name {
+  font-family: var(--bt-font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--bt-white);
+  letter-spacing: 0.4px;
+  transition: color var(--bt-transition);
+}
+
+.navbar-overlay .brand-tagline {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--bt-gold);
+}
+
+/* Navbar Links (Initial Transparent State) */
+.navbar-overlay .nav-link {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  padding: 0.5rem 0.85rem;
+  position: relative;
+  transition: color 0.25s ease;
+}
+
+.navbar-overlay .nav-link:hover,
+.navbar-overlay .nav-link:focus-visible,
+.navbar-overlay .nav-link.active {
+  color: var(--bt-gold);
+}
+
+/* Subtle gold underline on desktop hover/active */
+@media (min-width: 992px) {
+  .navbar-overlay .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.25rem;
+    height: 2px;
+    background-color: var(--bt-gold);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+  }
+
+  .navbar-overlay .nav-link:hover::after,
+  .navbar-overlay .nav-link.active::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Navbar CTA Button ("Plan Your Trip") */
+.btn-nav-cta {
+  background-color: var(--bt-gold);
+  color: var(--bt-green-dark);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.55rem 1.25rem;
+  border-radius: 50px;
+  border: 1px solid var(--bt-gold);
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-nav-cta:hover,
+.btn-nav-cta:focus-visible {
+  background-color: var(--bt-gold-hover);
+  border-color: var(--bt-gold-hover);
+  color: var(--bt-green-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(212, 162, 76, 0.35);
+}
+
+/* Hamburger Toggle Button Styling (White over Hero) */
+.navbar-overlay .navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.45);
+  padding: 0.4rem 0.6rem;
+}
+
+.navbar-overlay .navbar-toggler:focus {
+  box-shadow: 0 0 0 0.2rem rgba(212, 162, 76, 0.45);
+}
+
+.navbar-overlay .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+/* Scrolled Navbar State (Triggered by js/main.js) */
+.navbar-overlay.navbar-scrolled {
+  padding: 0.7rem 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 6px 24px rgba(15, 61, 46, 0.08);
+}
+
+.navbar-overlay.navbar-scrolled .brand-name {
+  color: var(--bt-green);
+}
+
+.navbar-overlay.navbar-scrolled .nav-link {
+  color: var(--bt-charcoal);
+}
+
+.navbar-overlay.navbar-scrolled .nav-link:hover,
+.navbar-overlay.navbar-scrolled .nav-link:focus-visible,
+.navbar-overlay.navbar-scrolled .nav-link.active {
+  color: var(--bt-green);
+}
+
+.navbar-overlay.navbar-scrolled .navbar-toggler {
+  border-color: rgba(15, 61, 46, 0.25);
+}
+
+.navbar-overlay.navbar-scrolled .navbar-toggler-icon {
+  filter: none;
+}
+
+/* Mobile Dropdown Menu Backdrop for Clear Contrast */
+@media (max-width: 991.98px) {
+  .navbar-overlay .navbar-collapse {
+    margin-top: 0.85rem;
+    padding: 1rem 1.25rem 1.25rem;
+    border-radius: 12px;
+    background-color: rgba(9, 39, 29, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  }
+
+  .navbar-overlay.navbar-scrolled .navbar-collapse {
+    background-color: var(--bt-white);
+    border-color: rgba(15, 61, 46, 0.1);
+    box-shadow: 0 12px 30px rgba(15, 61, 46, 0.1);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Section
+   -------------------------------------------------------------------------- */
+.hero-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 7.5rem 0 5.5rem;
+  background: linear-gradient(135deg, var(--bt-green-dark) 0%, var(--bt-green) 60%, #17523e 100%);
+}
+
+.hero-bg-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+}
+
+/* Layered dark gradient overlay for strong contrast */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(115deg, rgba(9, 39, 29, 0.86) 0%, rgba(15, 61, 46, 0.62) 50%, rgba(10, 22, 18, 0.45) 100%),
+    linear-gradient(180deg, rgba(9, 39, 29, 0.35) 0%, rgba(9, 39, 29, 0.1) 50%, rgba(9, 39, 29, 0.65) 100%);
+}
+
+.hero-content-wrapper {
+  z-index: 2;
+}
+
+/* Eyebrow Label */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--bt-gold);
+  margin-bottom: 1.25rem;
+}
+
+.hero-eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 28px;
+  height: 2px;
+  background-color: var(--bt-gold);
+}
+
+/* Main Hero Heading */
+.hero-title {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(2.4rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--bt-white);
+  margin-bottom: 1.35rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+}
+
+.hero-title-accent {
+  color: var(--bt-cream);
+  font-weight: 600;
+}
+
+/* Supporting Copy */
+.hero-subtitle {
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 38rem;
+  margin-bottom: 2.25rem;
+}
+
+/* Hero CTA Buttons */
+.btn-hero-primary {
+  background-color: var(--bt-gold);
+  border: 2px solid var(--bt-gold);
+  color: var(--bt-green-dark);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-hero-primary:hover,
+.btn-hero-primary:focus-visible {
+  background-color: var(--bt-gold-hover);
+  border-color: var(--bt-gold-hover);
+  color: var(--bt-green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(212, 162, 76, 0.35);
+}
+
+.btn-hero-secondary {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 2px solid rgba(255, 255, 255, 0.78);
+  color: var(--bt-white);
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 0.85rem 2rem;
+  border-radius: 50px;
+  backdrop-filter: blur(4px);
+  transition: transform 0.25s ease, background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-hero-secondary:hover,
+.btn-hero-secondary:focus-visible {
+  background-color: var(--bt-white);
+  border-color: var(--bt-white);
+  color: var(--bt-green-dark);
+  transform: translateY(-2px);
+}
+
+/* Subtle Entrance Animation */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-animate {
+  opacity: 0;
+  animation: heroFadeUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-delay-1 { animation-delay: 0.1s; }
+.hero-delay-2 { animation-delay: 0.22s; }
+.hero-delay-3 { animation-delay: 0.36s; }
+.hero-delay-4 { animation-delay: 0.48s; }
+
+/* Bottom Scroll-Down Indicator */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
+}
+
+.hero-scroll-indicator:hover,
+.hero-scroll-indicator:focus-visible {
+  color: var(--bt-gold);
+}
+
+.scroll-icon {
+  font-size: 1.1rem;
+  animation: scrollBounce 2s infinite ease-in-out;
+}
+
+@keyframes scrollBounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-animate {
+    opacity: 1;
+    animation: none;
+  }
+
+  .scroll-icon {
+    animation: none;
+  }
+
+  .tour-card,
+  .tour-card-img,
+  .destination-card,
+  .destination-card-img,
+  .feature-card,
+  .feature-icon-box,
+  .tour-gallery-img,
+  .travel-tip-card,
+  .travel-tip-icon {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   5. Shared Section Styles
+   -------------------------------------------------------------------------- */
+/* Prevents fixed navbar from overlapping section headings when scrolling to #id */
+section[id] {
+  scroll-margin-top: 76px;
+}
+
+.section-padding {
+  padding: 5.5rem 0;
+}
+
+@media (max-width: 767.98px) {
+  .section-padding {
+    padding: 4rem 0;
+  }
+}
+
+.section-cream {
+  background-color: var(--bt-cream);
+}
+
+.section-header {
+  max-width: 40rem;
+  margin-bottom: 3.25rem;
+}
+
+.section-eyebrow {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--bt-gold);
+  margin-bottom: 0.6rem;
+}
+
+.section-heading {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+  font-weight: 700;
+  color: var(--bt-green);
+  margin-bottom: 0.85rem;
+}
+
+.section-subtitle {
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Popular Tours Section (#popular-tours)
+   -------------------------------------------------------------------------- */
+.tour-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bt-white);
+  border-radius: 16px;
+  border: 1px solid rgba(15, 61, 46, 0.08);
+  box-shadow: 0 10px 28px rgba(15, 61, 46, 0.06);
+  overflow: hidden;
+  transition: transform var(--bt-transition), box-shadow var(--bt-transition);
+}
+
+.tour-card:hover,
+.tour-card:focus-within {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 42px rgba(15, 61, 46, 0.13);
+}
+
+.tour-card-media {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+  background-color: var(--bt-green-dark);
+}
+
+.tour-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.tour-card:hover .tour-card-img {
+  transform: scale(1.07);
+}
+
+.tour-duration-badge {
+  position: absolute;
+  left: 0.95rem;
+  bottom: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.78rem;
+  border-radius: 50px;
+  background-color: rgba(9, 39, 29, 0.86);
+  backdrop-filter: blur(6px);
+  color: var(--bt-white);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.tour-duration-badge .bi {
+  color: var(--bt-gold);
+}
+
+.tour-card-body {
+  padding: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.tour-card-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.24rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.55rem;
+}
+
+.tour-card-route {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bt-green);
+  margin-bottom: 0.85rem;
+  line-height: 1.45;
+}
+
+.tour-card-route .bi {
+  color: var(--bt-gold);
+}
+
+.tour-card-desc {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--bt-muted);
+  margin-bottom: 1.35rem;
+}
+
+.btn-tour-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 0.65rem 1.2rem;
+  border-radius: 50px;
+  border: 1.5px solid var(--bt-green);
+  color: var(--bt-green);
+  background-color: transparent;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-tour-outline:hover,
+.btn-tour-outline:focus-visible {
+  background-color: var(--bt-green);
+  border-color: var(--bt-green);
+  color: var(--bt-white);
+}
+
+.btn-tour-outline .bi {
+  transition: transform 0.25s ease;
+}
+
+.btn-tour-outline:hover .bi {
+  transform: translateX(3px);
+}
+
+/* --------------------------------------------------------------------------
+   7. Explore Sri Lanka / Destinations Section (#destinations)
+   -------------------------------------------------------------------------- */
+.destination-card {
+  position: relative;
+  min-height: 365px;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  background-color: var(--bt-green-dark);
+  box-shadow: 0 12px 30px rgba(15, 61, 46, 0.1);
+  transition: transform var(--bt-transition), box-shadow var(--bt-transition);
+}
+
+.destination-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(15, 61, 46, 0.18);
+}
+
+.destination-card:focus-within {
+  outline: 3px solid var(--bt-gold);
+  outline-offset: 3px;
+}
+
+.destination-card-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  z-index: 0;
+  transition: transform 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.destination-card:hover .destination-card-img {
+  transform: scale(1.08);
+}
+
+.destination-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(9, 39, 29, 0.08) 0%,
+    rgba(9, 39, 29, 0.4) 45%,
+    rgba(9, 39, 29, 0.92) 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.destination-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: 1.75rem;
+  color: var(--bt-white);
+}
+
+.destination-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--bt-white);
+  margin-bottom: 0.45rem;
+}
+
+.destination-desc {
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 1rem;
+}
+
+.destination-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--bt-gold);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.destination-link:hover,
+.destination-link:focus-visible {
+  color: var(--bt-gold-hover);
+  outline: none;
+}
+
+.destination-link .bi {
+  transition: transform 0.25s ease;
+}
+
+.destination-card:hover .destination-link .bi {
+  transform: translateX(4px);
+}
+
+/* --------------------------------------------------------------------------
+   8. Why Choose Bawing Travels Section (#why-choose-bawing-travels)
+   -------------------------------------------------------------------------- */
+/* Subtle tropical ambient glow in background corners */
+.why-choose-section::before,
+.why-choose-section::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.why-choose-section::before {
+  width: 340px;
+  height: 340px;
+  top: -120px;
+  right: -110px;
+  background: radial-gradient(circle, rgba(212, 162, 76, 0.12) 0%, rgba(212, 162, 76, 0) 70%);
+}
+
+.why-choose-section::after {
+  width: 380px;
+  height: 380px;
+  bottom: -140px;
+  left: -130px;
+  background: radial-gradient(circle, rgba(15, 61, 46, 0.08) 0%, rgba(15, 61, 46, 0) 70%);
+}
+
+.why-choose-section .container {
+  z-index: 1;
+}
+
+.feature-card {
+  position: relative;
+  height: 100%;
+  padding: 2rem 1.6rem;
+  border-radius: 16px;
+  background-color: var(--bt-white);
+  border: 1px solid rgba(15, 61, 46, 0.09);
+  box-shadow: 0 10px 28px rgba(15, 61, 46, 0.05);
+  overflow: hidden;
+  transition: transform var(--bt-transition), box-shadow var(--bt-transition), border-color var(--bt-transition);
+}
+
+/* Subtle gold top accent line revealed on hover */
+.feature-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--bt-green) 0%, var(--bt-gold) 100%);
+  opacity: 0;
+  transition: opacity var(--bt-transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(212, 162, 76, 0.4);
+  box-shadow: 0 18px 40px rgba(15, 61, 46, 0.11);
+}
+
+.feature-card:hover::before {
+  opacity: 1;
+}
+
+.feature-icon-box {
+  width: 64px;
+  height: 64px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(212, 162, 76, 0.25);
+  color: var(--bt-green);
+  font-size: 1.8rem;
+  margin-bottom: 1.35rem;
+  transition: background-color var(--bt-transition), color var(--bt-transition), border-color var(--bt-transition);
+}
+
+.feature-card:hover .feature-icon-box {
+  background-color: var(--bt-green);
+  border-color: var(--bt-green);
+  color: var(--bt-gold);
+}
+
+.feature-card-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.22rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.7rem;
+}
+
+.feature-card-desc {
+  font-size: 0.93rem;
+  line-height: 1.68;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   9. Tripadvisor Reviews Section (#tripadvisor-reviews)
+   -------------------------------------------------------------------------- */
+.tripadvisor-section {
+  background: linear-gradient(135deg, var(--bt-green-dark) 0%, var(--bt-green) 100%);
+}
+
+/* Subtle warm gold ambient accent */
+.tripadvisor-section::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: -160px;
+  right: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 162, 76, 0.16) 0%, rgba(212, 162, 76, 0) 70%);
+  pointer-events: none;
+}
+
+.ta-brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.95rem;
+  border-radius: 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(212, 162, 76, 0.4);
+  color: var(--bt-gold);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  margin-bottom: 1.35rem;
+}
+
+.ta-heading {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(1.95rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--bt-white);
+  margin-bottom: 1.25rem;
+}
+
+.ta-divider {
+  width: 64px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--bt-gold);
+  margin-bottom: 1.35rem;
+}
+
+.ta-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 34rem;
+  margin-bottom: 0;
+}
+
+/* Tripadvisor Trust Card */
+.ta-trust-card {
+  position: relative;
+  background-color: var(--bt-white);
+  color: var(--bt-charcoal);
+  border-radius: 20px;
+  padding: 2.25rem;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.24);
+  border-top: 4px solid var(--bt-gold);
+}
+
+@media (max-width: 575.98px) {
+  .ta-trust-card {
+    padding: 1.6rem;
+  }
+}
+
+.ta-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid rgba(15, 61, 46, 0.1);
+}
+
+.ta-icon-badge {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bt-green);
+  color: var(--bt-gold);
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.ta-wordmark {
+  font-family: var(--bt-font-heading);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  line-height: 1.15;
+}
+
+.ta-location {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--bt-muted);
+}
+
+.ta-official-badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: 50px;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(212, 162, 76, 0.35);
+  color: var(--bt-green);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.ta-card-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.5rem;
+}
+
+.ta-card-desc {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: var(--bt-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Tripadvisor CTA Buttons */
+.btn-ta-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.45rem;
+  border-radius: 50px;
+  background-color: var(--bt-green);
+  border: 1.5px solid var(--bt-green);
+  color: var(--bt-white);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-ta-primary:hover,
+.btn-ta-primary:focus-visible {
+  background-color: var(--bt-green-dark);
+  border-color: var(--bt-green-dark);
+  color: var(--bt-white);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(15, 61, 46, 0.22);
+}
+
+.btn-ta-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem 1.4rem;
+  border-radius: 50px;
+  background-color: var(--bt-cream);
+  border: 1.5px solid rgba(15, 61, 46, 0.22);
+  color: var(--bt-green-dark);
+  font-size: 0.92rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-ta-secondary:hover,
+.btn-ta-secondary:focus-visible {
+  background-color: var(--bt-gold);
+  border-color: var(--bt-gold);
+  color: var(--bt-green-dark);
+  transform: translateY(-2px);
+}
+
+.ta-card-note {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   10. Plan Your Trip Section (#plan-your-trip)
+   -------------------------------------------------------------------------- */
+.plan-trip-section::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  bottom: -140px;
+  right: -120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(212, 162, 76, 0.14) 0%, rgba(212, 162, 76, 0) 70%);
+  pointer-events: none;
+}
+
+.plan-trip-section .container {
+  z-index: 1;
+}
+
+.plan-info-title {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.9rem;
+}
+
+.plan-info-text {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: var(--bt-muted);
+  margin-bottom: 2rem;
+}
+
+.plan-benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.plan-benefit-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 14px;
+  background-color: var(--bt-white);
+  border: 1px solid rgba(15, 61, 46, 0.08);
+  box-shadow: 0 8px 22px rgba(15, 61, 46, 0.04);
+}
+
+.plan-benefit-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(212, 162, 76, 0.3);
+  color: var(--bt-green);
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.plan-benefit-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.25rem;
+}
+
+.plan-benefit-desc {
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}
+
+/* Inquiry Form Card */
+.inquiry-card {
+  background-color: var(--bt-white);
+  border-radius: 20px;
+  padding: 2.25rem;
+  border: 1px solid rgba(15, 61, 46, 0.08);
+  border-top: 4px solid var(--bt-green);
+  box-shadow: 0 18px 44px rgba(15, 61, 46, 0.08);
+}
+
+@media (max-width: 575.98px) {
+  .inquiry-card {
+    padding: 1.5rem;
+  }
+}
+
+.inquiry-required-note {
+  font-size: 0.82rem;
+  color: var(--bt-muted);
+  margin-bottom: 1.25rem;
+}
+
+.required-star {
+  color: #b42318;
+  font-weight: 700;
+}
+
+.optional-tag {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--bt-muted);
+}
+
+.inquiry-card .form-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.4rem;
+}
+
+.inquiry-input {
+  border-radius: 12px;
+  border: 1.5px solid rgba(15, 61, 46, 0.16);
+  padding: 0.72rem 0.95rem;
+  font-size: 0.94rem;
+  color: var(--bt-charcoal);
+  background-color: #fcfcfb;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.inquiry-input:focus {
+  border-color: var(--bt-green);
+  background-color: var(--bt-white);
+  box-shadow: 0 0 0 0.22rem rgba(15, 61, 46, 0.14);
+}
+
+.inquiry-input.is-invalid {
+  border-color: #b42318;
+  background-color: #fffafa;
+}
+
+.inquiry-input.is-invalid:focus {
+  box-shadow: 0 0 0 0.22rem rgba(180, 35, 24, 0.15);
+}
+
+/* Validation Error Message (Icon + Text for Accessibility) */
+.inquiry-error {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #b42318;
+}
+
+.inquiry-error.visible {
+  display: flex;
+}
+
+/* Checkboxes Fieldset */
+.inquiry-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.inquiry-check {
+  padding: 0.55rem 0.75rem 0.55rem 2.25rem;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 61, 46, 0.1);
+  background-color: #fcfcfb;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.inquiry-check:hover {
+  border-color: rgba(212, 162, 76, 0.55);
+  background-color: var(--bt-cream);
+}
+
+.inquiry-check .form-check-input {
+  border-color: rgba(15, 61, 46, 0.35);
+  cursor: pointer;
+}
+
+.inquiry-check .form-check-input:checked {
+  background-color: var(--bt-green);
+  border-color: var(--bt-green);
+}
+
+.inquiry-check .form-check-input:focus {
+  box-shadow: 0 0 0 0.2rem rgba(15, 61, 46, 0.18);
+}
+
+.inquiry-check .form-check-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--bt-charcoal);
+  cursor: pointer;
+  width: 100%;
+}
+
+/* Submit Button */
+.btn-inquiry-submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.75rem;
+  border-radius: 50px;
+  background-color: var(--bt-green);
+  border: 2px solid var(--bt-green);
+  color: var(--bt-white);
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.btn-inquiry-submit:hover,
+.btn-inquiry-submit:focus-visible {
+  background-color: var(--bt-green-dark);
+  border-color: var(--bt-green-dark);
+  color: var(--bt-gold);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(15, 61, 46, 0.22);
+}
+
+/* Success Alert */
+.inquiry-success-alert {
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background-color: #edf7f2;
+  border: 1px solid rgba(15, 61, 46, 0.22);
+  border-left: 4px solid var(--bt-green);
+  color: var(--bt-green-dark);
+}
+
+.inquiry-success-icon {
+  font-size: 1.45rem;
+  color: var(--bt-green);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. Contact CTA Section (#contact-cta)
+   -------------------------------------------------------------------------- */
+.contact-cta-banner {
+  background: linear-gradient(135deg, var(--bt-green) 0%, var(--bt-green-dark) 100%);
+  border-radius: 24px;
+  padding: 4rem 2rem;
+  box-shadow: 0 22px 48px rgba(15, 61, 46, 0.16);
+  border: 1px solid rgba(212, 162, 76, 0.25);
+}
+
+.contact-cta-banner::before,
+.contact-cta-banner::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.contact-cta-banner::before {
+  width: 320px;
+  height: 320px;
+  top: -140px;
+  left: -90px;
+  background: radial-gradient(circle, rgba(212, 162, 76, 0.18) 0%, rgba(212, 162, 76, 0) 70%);
+}
+
+.contact-cta-banner::after {
+  width: 300px;
+  height: 300px;
+  bottom: -140px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(212, 162, 76, 0.15) 0%, rgba(212, 162, 76, 0) 70%);
+}
+
+.contact-cta-inner {
+  max-width: 42rem;
+  z-index: 1;
+}
+
+.contact-cta-title {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.18;
+  color: var(--bt-white);
+  margin-bottom: 1rem;
+}
+
+.contact-cta-text {
+  font-size: 1.04rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.88);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 575.98px) {
+  .contact-cta-banner {
+    padding: 3rem 1.35rem;
+    border-radius: 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Site Footer
+   -------------------------------------------------------------------------- */
+.site-footer {
+  background: linear-gradient(180deg, var(--bt-green-dark) 0%, #051711 100%);
+  border-top: 3px solid var(--bt-gold);
+}
+
+.footer-brand-name {
+  font-family: var(--bt-font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--bt-white);
+}
+
+.footer-brand-tagline {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 2.8px;
+  color: var(--bt-gold);
+}
+
+.footer-description {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 1.25rem;
+}
+
+.footer-social-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--bt-white);
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-social-link:hover,
+.footer-social-link:focus-visible {
+  background-color: var(--bt-gold);
+  border-color: var(--bt-gold);
+  color: var(--bt-green-dark);
+  transform: translateY(-2px);
+}
+
+.footer-tripadvisor-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--bt-gold);
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer-tripadvisor-link:hover,
+.footer-tripadvisor-link:focus-visible {
+  color: var(--bt-gold-hover);
+  text-decoration: underline;
+}
+
+.footer-heading {
+  font-family: var(--bt-font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--bt-white);
+  margin-bottom: 1.15rem;
+  position: relative;
+  padding-bottom: 0.55rem;
+}
+
+.footer-heading::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 32px;
+  height: 2px;
+  background-color: var(--bt-gold);
+}
+
+.footer-links li + li {
+  margin-top: 0.55rem;
+}
+
+.footer-links a {
+  display: inline-block;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  color: var(--bt-gold);
+  transform: translateX(4px);
+}
+
+.footer-contact-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.footer-contact-list li + li {
+  margin-top: 0.75rem;
+}
+
+.footer-contact-list .bi {
+  color: var(--bt-gold);
+  font-size: 1rem;
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.btn-footer-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1.35rem;
+  border-radius: 50px;
+  background-color: rgba(212, 162, 76, 0.14);
+  border: 1.5px solid var(--bt-gold);
+  color: var(--bt-gold);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+
+.btn-footer-whatsapp:hover,
+.btn-footer-whatsapp:focus-visible {
+  background-color: var(--bt-gold);
+  color: var(--bt-green-dark);
+  transform: translateY(-2px);
+}
+
+.footer-bottom {
+  padding: 1.2rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.84rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-tagline-bottom {
+  color: var(--bt-gold);
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   13. Placeholder Utility (For inner starter pages if needed)
+   -------------------------------------------------------------------------- */
+.section-placeholder {
+  border-bottom: 1px solid #e9ecef;
+}

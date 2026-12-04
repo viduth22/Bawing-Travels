@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Bawing Travels - Destination Page Styles (pages/destinations/*.html)
+   Requires css/style.css to be loaded first for shared variables & base styles.
+   ========================================================================== */
+
+.destination-hero-section {
+  min-height: 60vh;
+  padding: 8.5rem 0 4rem;
+  background: linear-gradient(135deg, var(--bt-green-dark) 0%, var(--bt-green) 100%);
+}
+
+@media (max-width: 575.98px) {
+  .destination-hero-section {
+    min-height: auto;
+    padding: 7rem 0 3.5rem;
+  }
+}
+
+.destination-hero-title {
+  font-family: var(--bt-font-heading);
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--bt-white);
+  margin-bottom: 1rem;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.destination-hero-subtitle {
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 40rem;
+  margin-bottom: 1.75rem;
+}
+
+.destination-info-card {
+  padding: 2rem;
+  border-radius: 18px;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(15, 61, 46, 0.1);
+  border-top: 4px solid var(--bt-gold);
+}

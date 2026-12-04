@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Bawing Travels - Private Sri Lanka tours, airport transfers, wildlife safaris, cultural experiences, and customized holidays for international travelers.">
+  <title>Bawing Travels | Explore Sri Lanka</title>
+
+  <!-- Google Fonts: Playfair Display (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons (CDN) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- ==================== 1. NAVBAR ==================== -->
+  <header>
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-overlay" aria-label="Main navigation">
+      <div class="container">
+        <!-- Text Brand / Logo (actual image logo will be added later) -->
+        <a class="navbar-brand d-flex flex-column" href="index.html" aria-label="Bawing Travels Home">
+          <span class="brand-name">Bawing Travels</span>
+          <span class="brand-tagline">Sri Lanka</span>
+        </a>
+
+        <!-- Mobile Hamburger Menu Toggle Button -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Navigation Links & CTA -->
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link active" aria-current="page" href="index.html">Home</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#popular-tours">Tours</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#destinations">Destinations</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#why-choose-bawing-travels">Experiences</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/about.html">About Us</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="pages/contact.html">Contact</a>
+            </li>
+            <li class="nav-item mt-2 mt-lg-0 ms-lg-3">
+              <a class="btn btn-nav-cta" href="#plan-your-trip">Plan Your Trip</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section id="hero" class="hero-section position-relative d-flex align-items-center text-white overflow-hidden"
+      aria-label="Welcome to Bawing Travels">
+      <!-- Remote Sri Lanka Tourism Background Image (Sigiriya Rock Fortress) -->
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Sri_lanka.jpg?width=1920"
+        alt="Panoramic view of Sigiriya Rock Fortress rising above lush green tropical forests in Sri Lanka"
+        class="hero-bg-image">
+
+      <!-- Dark Gradient Overlay for Crisp Text Readability -->
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <!-- Hero Content -->
+      <div class="container position-relative hero-content-wrapper">
+        <div class="row">
+          <div class="col-lg-9 col-xl-8">
+            <p class="hero-eyebrow hero-animate hero-delay-1">
+              AYUBOWAN &bull; WELCOME TO SRI LANKA
+            </p>
+
+            <h1 class="hero-title hero-animate hero-delay-2">
+              Discover Sri Lanka<br>
+              <span class="hero-title-accent">with Bawing Travels</span>
+            </h1>
+
+            <p class="hero-subtitle hero-animate hero-delay-3">
+              Authentic experiences, breathtaking destinations, and unforgettable journeys across the Pearl of the
+              Indian Ocean.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 hero-animate hero-delay-4">
+              <a href="pages/tours.html" class="btn btn-hero-primary">
+                Explore Tours
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="#plan-your-trip" class="btn btn-hero-secondary">
+                Plan Your Trip
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Scroll-Down Indicator -->
+      <a href="#popular-tours" class="hero-scroll-indicator" aria-label="Scroll down to explore more">
+        <span class="scroll-text">Scroll</span>
+        <i class="bi bi-chevron-down scroll-icon" aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ==================== 3. POPULAR TOURS ==================== -->
+    <section id="popular-tours" class="section-padding bg-white" aria-labelledby="popular-tours-heading">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">Curated Journeys</p>
+          <h2 id="popular-tours-heading" class="section-heading">Popular Sri Lanka Tours</h2>
+          <p class="section-subtitle">
+            Discover unforgettable journeys across the beautiful island of Sri Lanka.
+          </p>
+        </div>
+
+        <!-- Tour Cards Grid: 4 cols desktop, 2 cols tablet, 1 col mobile -->
+        <div class="row g-4">
+
+          <!-- Tour 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="tour-card">
+              <div class="tour-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ella_Nine_Arch_Bridge_Sri_Lanka.jpg?width=900"
+                  alt="Scenic train passing over the Nine Arch Bridge surrounded by lush hills in Sri Lanka"
+                  class="tour-card-img" loading="lazy">
+                <span class="tour-duration-badge">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>7 Days / 6 Nights
+                </span>
+              </div>
+              <div class="tour-card-body">
+                <h3 class="tour-card-title">7 Days Sri Lanka Highlights</h3>
+                <p class="tour-card-route">
+                  <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                  Colombo &bull; Kandy &bull; Sigiriya &bull; Ella &bull; Galle
+                </p>
+                <p class="tour-card-desc">
+                  Experience Sri Lanka's ancient heritage, misty mountains, scenic train journeys and beautiful southern
+                  coastline.
+                </p>
+                <a href="pages/tours/7-days-sri-lanka-highlights.html" class="btn btn-tour-outline mt-auto">
+                  View Tour
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="tour-card">
+              <div class="tour-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Sri_Lanka,_Tea_plantations,_Nuwara_Eliya.jpg?width=900"
+                  alt="Verdant green tea plantations across the misty highlands of Nuwara Eliya, Sri Lanka"
+                  class="tour-card-img" loading="lazy">
+                <span class="tour-duration-badge">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>5 Days / 4 Nights
+                </span>
+              </div>
+              <div class="tour-card-body">
+                <h3 class="tour-card-title">5 Days Cultural Escape</h3>
+                <p class="tour-card-route">
+                  <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                  Kandy &bull; Sigiriya &bull; Nuwara Eliya &bull; Ella
+                </p>
+                <p class="tour-card-desc">
+                  Explore ancient temples, cultural landmarks, tea country and the breathtaking landscapes of Sri Lanka.
+                </p>
+                <a href="pages/tours/5-days-cultural-escape.html" class="btn btn-tour-outline mt-auto">
+                  View Tour
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="tour-card">
+              <div class="tour-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Elephants_playing_in_the_Yala_National_Park.jpg?width=900"
+                  alt="Wild Sri Lankan elephants in Yala National Park during a wildlife safari" class="tour-card-img"
+                  loading="lazy">
+                <span class="tour-duration-badge">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>4 Days / 3 Nights
+                </span>
+              </div>
+              <div class="tour-card-body">
+                <h3 class="tour-card-title">4 Days Wildlife Adventure</h3>
+                <p class="tour-card-route">
+                  <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                  Yala &bull; Udawalawe &bull; South Coast
+                </p>
+                <p class="tour-card-desc">
+                  Experience Sri Lanka's incredible wildlife, national parks and unforgettable safari adventures.
+                </p>
+                <a href="pages/tours/4-days-wildlife-adventure.html" class="btn btn-tour-outline mt-auto">
+                  View Tour
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="tour-card">
+              <div class="tour-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_beach_Sri_Lanka_(29959458812).jpg?width=900"
+                  alt="Aerial view of palm-fringed tropical coastline and turquoise waters in southern Sri Lanka"
+                  class="tour-card-img" loading="lazy">
+                <span class="tour-duration-badge">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>10 Days / 9 Nights
+                </span>
+              </div>
+              <div class="tour-card-body">
+                <h3 class="tour-card-title">10 Days Island Explorer</h3>
+                <p class="tour-card-route">
+                  <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                  Colombo &bull; Sigiriya &bull; Kandy &bull; Ella &bull; Yala &bull; Galle
+                </p>
+                <p class="tour-card-desc">
+                  A complete Sri Lankan journey combining culture, nature, wildlife, mountains and tropical beaches.
+                </p>
+                <a href="pages/tours/10-days-island-explorer.html" class="btn btn-tour-outline mt-auto">
+                  View Tour
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. EXPLORE SRI LANKA / DESTINATIONS ==================== -->
+    <section id="destinations" class="section-padding section-cream" aria-labelledby="destinations-heading">
+      <div class="container">
+        <!-- Section Header -->
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">Iconic Places</p>
+          <h2 id="destinations-heading" class="section-heading">Explore Sri Lanka</h2>
+          <p class="section-subtitle">
+            From ancient kingdoms to tropical beaches, discover the destinations that make Sri Lanka unforgettable.
+          </p>
+        </div>
+
+        <!-- Destinations Grid: 3 cols desktop, 2 cols tablet, 1 col mobile -->
+        <div class="row g-4">
+
+          <!-- Destination 1: Sigiriya -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="destination-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya.jpg?width=900"
+                alt="Sigiriya Lion Rock fortress rising above lush forest in central Sri Lanka"
+                class="destination-card-img" loading="lazy">
+              <div class="destination-overlay" aria-hidden="true"></div>
+              <div class="destination-content">
+                <h3 class="destination-title">Sigiriya</h3>
+                <p class="destination-desc">
+                  Ancient history, breathtaking views and the iconic Lion Rock.
+                </p>
+                <a href="pages/destinations/sigiriya.html" class="destination-link stretched-link">
+                  Explore Destination
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Destination 2: Kandy -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="destination-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Temple_of_the_Tooth_Kandy.jpg?width=900"
+                alt="Inside the sacred Temple of the Tooth Relic in Kandy, Sri Lanka" class="destination-card-img"
+                loading="lazy">
+              <div class="destination-overlay" aria-hidden="true"></div>
+              <div class="destination-content">
+                <h3 class="destination-title">Kandy</h3>
+                <p class="destination-desc">
+                  Discover Sri Lanka's cultural heart and the sacred Temple of the Tooth.
+                </p>
+                <a href="pages/destinations/kandy.html" class="destination-link stretched-link">
+                  Explore Destination
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Destination 3: Ella -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="destination-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Nine_Arch_Bridge_Ella.jpg?width=900"
+                alt="Nine Arch Bridge surrounded by lush green mountains and tea estates in Ella"
+                class="destination-card-img" loading="lazy">
+              <div class="destination-overlay" aria-hidden="true"></div>
+              <div class="destination-content">
+                <h3 class="destination-title">Ella</h3>
+                <p class="destination-desc">
+                  Mountain scenery, tea plantations and unforgettable train journeys.
+                </p>
+                <a href="pages/destinations/ella.html" class="destination-link stretched-link">
+                  Explore Destination
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Destination 4: Galle -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="destination-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lighthouse_Galle,_Sri_Lanka.jpg?width=900"
+                alt="Historic white lighthouse and palm trees inside Galle Fort on Sri Lanka's southern coast"
+                class="destination-card-img" loading="lazy">
+              <div class="destination-overlay" aria-hidden="true"></div>
+              <div class="destination-content">
+                <h3 class="destination-title">Galle</h3>
+                <p class="destination-desc">
+                  Explore the historic Galle Fort and the charm of Sri Lanka's southern coast.
+                </p>
+                <a href="pages/destinations/galle.html" class="destination-link stretched-link">
+                  Explore Destination
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Destination 5: Yala -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="destination-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Leopard_in_Yala_National_Park.jpg?width=900"
+                alt="Sri Lankan leopard resting in its natural habitat in Yala National Park"
+                class="destination-card-img" loading="lazy">
+              <div class="destination-overlay" aria-hidden="true"></div>
+              <div class="destination-content">
+                <h3 class="destination-title">Yala</h3>
+                <p class="destination-desc">
+                  Experience thrilling wildlife safaris and Sri Lanka's natural beauty.
+                </p>
+                <a href="pages/destinations.html" class="destination-link stretched-link">
+                  Explore Destination
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Destination 6: Mirissa -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="destination-card">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_Beach_Sri_Lanka.jpg?width=900"
+                alt="Golden sandy shoreline and turquoise ocean waves at Mirissa Beach, Sri Lanka"
+                class="destination-card-img" loading="lazy">
+              <div class="destination-overlay" aria-hidden="true"></div>
+              <div class="destination-content">
+                <h3 class="destination-title">Mirissa</h3>
+                <p class="destination-desc">
+                  Relax on golden beaches and discover the beauty of Sri Lanka's tropical south.
+                </p>
+                <a href="pages/destinations.html" class="destination-link stretched-link">
+                  Explore Destination
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. WHY CHOOSE BAWING TRAVELS ==================== -->
+    <section id="why-choose-bawing-travels"
+      class="section-padding why-choose-section position-relative overflow-hidden bg-white"
+      aria-labelledby="why-choose-heading">
+      <div class="container position-relative">
+        <!-- Section Header -->
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">TRAVEL WITH CONFIDENCE</p>
+          <h2 id="why-choose-heading" class="section-heading">Why Choose Bawing Travels?</h2>
+          <p class="section-subtitle">
+            Travel with confidence, comfort and the support of local Sri Lankan experts.
+          </p>
+        </div>
+
+        <!-- Feature Cards Grid: 4 cols desktop, 2 cols tablet, 1 col mobile -->
+        <div class="row g-4">
+
+          <!-- Feature 1: Local Expertise -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-compass"></i>
+              </div>
+              <h3 class="feature-card-title">Local Sri Lankan Expertise</h3>
+              <p class="feature-card-desc">
+                Discover Sri Lanka through the knowledge of people who know the island, its culture and its hidden gems.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 2: Personalized Journeys -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-sliders2"></i>
+              </div>
+              <h3 class="feature-card-title">Personalized Journeys</h3>
+              <p class="feature-card-desc">
+                We create flexible travel experiences designed around your interests, schedule and travel style.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 3: Private & Comfortable -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-car-front"></i>
+              </div>
+              <h3 class="feature-card-title">Private &amp; Comfortable</h3>
+              <p class="feature-card-desc">
+                Enjoy private transportation and comfortable journeys with the freedom to explore Sri Lanka at your own
+                pace.
+              </p>
+            </article>
+          </div>
+
+          <!-- Feature 4: Trusted Service -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h3 class="feature-card-title">Friendly &amp; Reliable Service</h3>
+              <p class="feature-card-desc">
+                From your arrival to your departure, our team is here to make your Sri Lankan journey smooth and
+                memorable.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. TRIPADVISOR REVIEWS ==================== -->
+    <section id="tripadvisor-reviews"
+      class="section-padding tripadvisor-section position-relative overflow-hidden text-white"
+      aria-labelledby="tripadvisor-heading">
+      <div class="container position-relative">
+        <div class="row g-4 g-lg-5 align-items-center">
+
+          <!-- Left Column: Tripadvisor Branding & Heading -->
+          <div class="col-12 col-lg-6">
+            <span class="ta-brand-pill">
+              <i class="bi bi-patch-check-fill me-2" aria-hidden="true"></i>
+              Trusted by Travelers
+            </span>
+
+            <p class="section-eyebrow mb-2">TRIPADVISOR</p>
+            <h2 id="tripadvisor-heading" class="ta-heading">
+              Real Experiences from Our Travelers
+            </h2>
+
+            <div class="ta-divider" aria-hidden="true"></div>
+
+            <p class="ta-subtitle">
+              See what travelers have to say about their experiences with Bawing Travels on Tripadvisor.
+            </p>
+          </div>
+
+          <!-- Right Column: Authentic Tripadvisor Trust Card -->
+          <div class="col-12 col-lg-6">
+            <article class="ta-trust-card">
+              <div class="ta-card-header">
+                <div class="d-flex align-items-center gap-3">
+                  <span class="ta-icon-badge" aria-hidden="true">
+                    <i class="bi bi-chat-square-quote-fill"></i>
+                  </span>
+                  <div>
+                    <span class="ta-wordmark d-block">Tripadvisor</span>
+                    <span class="ta-location">Wadduwa &bull; Sri Lanka</span>
+                  </div>
+                </div>
+                <span class="ta-official-badge">Official Page</span>
+              </div>
+
+              <h3 class="ta-card-title">Bawing Travels on Tripadvisor</h3>
+              <p class="ta-card-desc">
+                Read our latest traveler reviews on Tripadvisor
+              </p>
+
+              <!-- Action Buttons -->
+              <div class="d-grid d-sm-flex flex-wrap gap-3 mb-3">
+                <a href="https://www.tripadvisor.com/Attraction_Review-g499081-d33040675-Reviews-Bawing_Travels-Wadduwa_Western_Province.html"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-ta-primary"
+                  aria-label="Read Our Tripadvisor Reviews (opens in a new tab)">
+                  Read Our Tripadvisor Reviews
+                  <i class="bi bi-box-arrow-up-right ms-2" aria-hidden="true"></i>
+                </a>
+
+                <a href="https://www.tripadvisor.com/Attraction_Review-g499081-d33040675-Reviews-Bawing_Travels-Wadduwa_Western_Province.html"
+                  target="_blank" rel="noopener noreferrer" class="btn btn-ta-secondary"
+                  aria-label="Write a Review on Tripadvisor (opens in a new tab)">
+                  <i class="bi bi-pencil-square me-2" aria-hidden="true"></i>
+                  Write a Review on Tripadvisor
+                </a>
+              </div>
+
+              <p class="ta-card-note">
+                Your honest travel experience helps other travelers discover Bawing Travels.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. PLAN YOUR TRIP ==================== -->
+    <section id="plan-your-trip"
+      class="section-padding section-cream plan-trip-section position-relative overflow-hidden"
+      aria-labelledby="plan-trip-heading">
+      <div class="container position-relative">
+        <!-- Section Header -->
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">START YOUR JOURNEY</p>
+          <h2 id="plan-trip-heading" class="section-heading">Plan Your Sri Lanka Journey</h2>
+          <p class="section-subtitle">
+            Tell us a little about your travel plans and our team will help you create a memorable Sri Lankan
+            experience.
+          </p>
+        </div>
+
+        <div class="row g-4 g-lg-5 align-items-start">
+
+          <!-- Left Column: Consultation Content & Benefits -->
+          <div class="col-12 col-lg-5">
+            <div class="plan-info-panel">
+              <h3 class="plan-info-title">Let's Create Your Perfect Trip</h3>
+              <p class="plan-info-text">
+                Whether you're looking for ancient cities, misty mountains, wildlife adventures or tropical beaches, we
+                can help you plan a journey that fits your interests and schedule.
+              </p>
+
+              <!-- 3 Key Benefits -->
+              <ul class="list-unstyled plan-benefits-list mb-0">
+                <li class="plan-benefit-item">
+                  <div class="plan-benefit-icon" aria-hidden="true">
+                    <i class="bi bi-calendar2-week"></i>
+                  </div>
+                  <div>
+                    <h4 class="plan-benefit-title">Flexible Itineraries</h4>
+                    <p class="plan-benefit-desc">
+                      Travel plans designed around your interests and schedule.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="plan-benefit-item">
+                  <div class="plan-benefit-icon" aria-hidden="true">
+                    <i class="bi bi-chat-heart"></i>
+                  </div>
+                  <div>
+                    <h4 class="plan-benefit-title">Local Support</h4>
+                    <p class="plan-benefit-desc">
+                      Friendly assistance from our Sri Lankan travel team.
+                    </p>
+                  </div>
+                </li>
+
+                <li class="plan-benefit-item">
+                  <div class="plan-benefit-icon" aria-hidden="true">
+                    <i class="bi bi-car-front"></i>
+                  </div>
+                  <div>
+                    <h4 class="plan-benefit-title">Comfortable Travel</h4>
+                    <p class="plan-benefit-desc">
+                      Private and comfortable journeys throughout Sri Lanka.
+                    </p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Travel Inquiry Form -->
+          <div class="col-12 col-lg-7">
+            <div class="inquiry-card">
+              <p class="inquiry-required-note">
+                <span class="required-star" aria-hidden="true">*</span> Indicates required fields
+              </p>
+
+              <form id="tripInquiryForm" novalidate>
+                <div class="row g-3">
+
+                  <!-- Full Name (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="fullName" class="form-label">
+                      Full Name <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <input type="text" class="form-control inquiry-input" id="fullName" name="fullName"
+                      placeholder="Your full name" autocomplete="name" required aria-required="true"
+                      aria-describedby="fullNameError">
+                    <div id="fullNameError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Email Address (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="emailAddress" class="form-label">
+                      Email Address <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <input type="email" class="form-control inquiry-input" id="emailAddress" name="emailAddress"
+                      placeholder="you@example.com" autocomplete="email" required aria-required="true"
+                      aria-describedby="emailAddressError">
+                    <div id="emailAddressError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Country (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="country" class="form-label">
+                      Country <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <select class="form-select inquiry-input" id="country" name="country" autocomplete="country-name"
+                      required aria-required="true" aria-describedby="countryError">
+                      <option value="">Select your country</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="Germany">Germany</option>
+                      <option value="France">France</option>
+                      <option value="Netherlands">Netherlands</option>
+                      <option value="Australia">Australia</option>
+                      <option value="United States">United States</option>
+                      <option value="Canada">Canada</option>
+                      <option value="India">India</option>
+                      <option value="Switzerland">Switzerland</option>
+                      <option value="Italy">Italy</option>
+                      <option value="Spain">Spain</option>
+                      <option value="Other">Other Country</option>
+                    </select>
+                    <div id="countryError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Number of Travelers (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="travelers" class="form-label">
+                      Number of Travelers <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <select class="form-select inquiry-input" id="travelers" name="travelers" required
+                      aria-required="true" aria-describedby="travelersError">
+                      <option value="">Select number of travelers</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10+">10+</option>
+                    </select>
+                    <div id="travelersError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Preferred Travel Date (Optional) -->
+                  <div class="col-12 col-md-6">
+                    <label for="travelDate" class="form-label">
+                      Preferred Travel Date <span class="optional-tag">(Optional)</span>
+                    </label>
+                    <input type="date" class="form-control inquiry-input" id="travelDate" name="travelDate">
+                  </div>
+
+                  <!-- Trip Duration (Optional) -->
+                  <div class="col-12 col-md-6">
+                    <label for="tripDuration" class="form-label">
+                      Trip Duration <span class="optional-tag">(Optional)</span>
+                    </label>
+                    <select class="form-select inquiry-input" id="tripDuration" name="tripDuration">
+                      <option value="">Select trip duration</option>
+                      <option value="3-4 Days">3-4 Days</option>
+                      <option value="5-6 Days">5-6 Days</option>
+                      <option value="7-9 Days">7-9 Days</option>
+                      <option value="10-14 Days">10-14 Days</option>
+                      <option value="15+ Days">15+ Days</option>
+                    </select>
+                  </div>
+
+                  <!-- Interests (Checkboxes) -->
+                  <div class="col-12">
+                    <fieldset class="inquiry-fieldset">
+                      <legend class="form-label mb-2">
+                        Interests <span class="optional-tag">(Optional)</span>
+                      </legend>
+                      <div class="row g-2">
+                        <div class="col-12 col-sm-6">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Culture & Heritage"
+                              id="interestCulture" name="interests">
+                            <label class="form-check-label" for="interestCulture">Culture &amp; Heritage</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Wildlife & Safari"
+                              id="interestWildlife" name="interests">
+                            <label class="form-check-label" for="interestWildlife">Wildlife &amp; Safari</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Beaches" id="interestBeaches"
+                              name="interests">
+                            <label class="form-check-label" for="interestBeaches">Beaches</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Mountains & Tea Country"
+                              id="interestMountains" name="interests">
+                            <label class="form-check-label" for="interestMountains">Mountains &amp; Tea Country</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Adventure" id="interestAdventure"
+                              name="interests">
+                            <label class="form-check-label" for="interestAdventure">Adventure</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Food & Local Experiences"
+                              id="interestFood" name="interests">
+                            <label class="form-check-label" for="interestFood">Food &amp; Local Experiences</label>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <!-- Message / Special Requests (Optional) -->
+                  <div class="col-12">
+                    <label for="specialRequests" class="form-label">
+                      Message / Special Requests <span class="optional-tag">(Optional)</span>
+                    </label>
+                    <textarea class="form-control inquiry-input" id="specialRequests" name="specialRequests" rows="4"
+                      placeholder="Share your preferred places, airport transfer needs, accommodation style, or any special requests..."></textarea>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="col-12 pt-1">
+                    <button type="submit" class="btn btn-inquiry-submit w-100">
+                      Send Trip Inquiry
+                      <i class="bi bi-send ms-2" aria-hidden="true"></i>
+                    </button>
+                  </div>
+
+                </div>
+              </form>
+
+              <!-- Client-Side Success Message (Front-End Demo Only) -->
+              <div id="tripInquirySuccess" class="inquiry-success-alert d-none mt-4" role="status" aria-live="polite">
+                <div class="d-flex align-items-start gap-3">
+                  <i class="bi bi-check-circle-fill inquiry-success-icon" aria-hidden="true"></i>
+                  <div>
+                    <p class="fw-semibold mb-1">
+                      Thank you! Your trip inquiry has been received. Our team will contact you soon.
+                    </p>
+                    <p class="small mb-0 opacity-75">
+                      Front-end preview: Your details were validated in the browser. No server or email integration is
+                      connected yet.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. CONTACT CTA ==================== -->
+    <section id="contact-cta" class="section-padding bg-white" aria-labelledby="contact-cta-heading">
+      <div class="container">
+        <div class="contact-cta-banner text-center text-white position-relative overflow-hidden">
+          <div class="position-relative contact-cta-inner mx-auto">
+            <p class="section-eyebrow mb-2">READY TO EXPLORE SRI LANKA?</p>
+            <h2 id="contact-cta-heading" class="contact-cta-title">
+              Your Sri Lankan Adventure Starts Here
+            </h2>
+            <p class="contact-cta-text">
+              Tell us what you're looking for and let Bawing Travels help you create an unforgettable journey through
+              Sri Lanka.
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-3">
+              <a href="#plan-your-trip" class="btn btn-hero-primary">
+                Plan Your Trip
+                <i class="bi bi-arrow-up-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="#footer-contact" class="btn btn-hero-secondary">
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 9. FOOTER ==================== -->
+  <footer class="site-footer text-light mt-auto">
+    <div class="container py-5">
+      <div class="row g-4 g-lg-5">
+
+        <!-- Column 1: Brand & Socials -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="#hero" class="footer-brand d-inline-flex flex-column text-decoration-none mb-3"
+            aria-label="Bawing Travels Back to Top">
+            <span class="footer-brand-name">Bawing Travels</span>
+            <span class="footer-brand-tagline">SRI LANKA</span>
+          </a>
+          <p class="footer-description">
+            Discover Sri Lanka with local expertise, comfortable travel and memorable experiences.
+          </p>
+
+          <!-- Social Media Links (Placeholder # URLs until official links are added) -->
+          <div class="d-flex align-items-center gap-2 mb-3" aria-label="Social media links">
+            <a href="#" class="footer-social-link" aria-label="Facebook (placeholder link)">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="Instagram (placeholder link)">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="TikTok (placeholder link)">
+              <i class="bi bi-tiktok" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="YouTube (placeholder link)">
+              <i class="bi bi-youtube" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <!-- Official Tripadvisor Trust Link -->
+          <a href="https://www.tripadvisor.com/Attraction_Review-g499081-d33040675-Reviews-Bawing_Travels-Wadduwa_Western_Province.html"
+            target="_blank" rel="noopener noreferrer" class="footer-tripadvisor-link">
+            <i class="bi bi-patch-check-fill me-2" aria-hidden="true"></i>
+            View us on Tripadvisor
+            <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+          </a>
+        </div>
+
+        <!-- Column 2: Explore -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="#hero">Home</a></li>
+            <li><a href="#popular-tours">Tours</a></li>
+            <li><a href="#destinations">Destinations</a></li>
+            <li><a href="#why-choose-bawing-travels">Experiences</a></li>
+            <li><a href="pages/about.html">About Us</a></li>
+            <li><a href="pages/contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Popular Destinations -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3 class="footer-heading">Popular Destinations</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="#destinations">Sigiriya</a></li>
+            <li><a href="#destinations">Kandy</a></li>
+            <li><a href="#destinations">Ella</a></li>
+            <li><a href="#destinations">Galle</a></li>
+            <li><a href="#destinations">Yala</a></li>
+            <li><a href="#destinations">Mirissa</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div class="col-12 col-md-6 col-lg-3" id="footer-contact">
+          <h3 class="footer-heading">Contact Bawing Travels</h3>
+          <ul class="list-unstyled footer-contact-list mb-3">
+            <li>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <span>Your Email Here</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <span>Your Phone Number</span>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span>Wadduwa, Sri Lanka</span>
+            </li>
+          </ul>
+
+          <!-- Visual WhatsApp CTA Button (no fake phone number added) -->
+          <button type="button" class="btn btn-footer-whatsapp"
+            aria-label="Chat on WhatsApp (business WhatsApp number to be added)"
+            title="Add your official WhatsApp number here later">
+            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+            Chat on WhatsApp
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+          <p class="mb-0">
+            &copy; <span id="current-year">2026</span> Bawing Travels. All rights reserved.
+          </p>
+          <p class="mb-0 footer-tagline-bottom">
+            Made for exploring Sri Lanka.
+          </p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS Bundle (includes Popper) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Custom JavaScript -->
+  <script src="js/main.js"></script>
+  <script src="js/form.js"></script>
+</body>
+
+</html>
