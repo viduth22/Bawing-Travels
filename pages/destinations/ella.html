@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore Ella with Bawing Travels - Mountain scenery, tea plantations, and unforgettable train journeys in Sri Lanka.">
-  <title>Ella | Bawing Travels</title>
+  <meta name="description" content="Explore Ella, Sri Lanka with Bawing Travels - Discover Nine Arch Bridge, Little Adam's Peak, Ella Rock, Ravana Falls, lush tea plantations, and scenic train journeys.">
+  <title>Ella, Sri Lanka | Bawing Travels</title>
 
   <!-- Google Fonts: Playfair Display (Headings) & Plus Jakarta Sans (Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,7 +17,7 @@
   <!-- Bootstrap Icons (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- Custom Stylesheets -->
+  <!-- Custom Stylesheets (two levels up from pages/destinations/) -->
   <link rel="stylesheet" href="../../css/style.css">
   <link rel="stylesheet" href="../../css/destinations.css">
 </head>
@@ -67,61 +67,533 @@
 
   <!-- ==================== MAIN CONTENT ==================== -->
   <main>
+
+    <!-- ==================== A. DESTINATION HERO ==================== -->
     <section class="destination-hero-section position-relative d-flex align-items-end text-white overflow-hidden" aria-label="Ella destination overview">
       <img
-        src="https://commons.wikimedia.org/wiki/Special:FilePath/Nine_Arch_Bridge_Ella.jpg?width=1920"
-        alt="Nine Arch Bridge surrounded by lush green mountains and tea estates in Ella"
+        src="https://commons.wikimedia.org/wiki/Special:FilePath/Ella_Nine_Arch_Bridge_Sri_Lanka.jpg?width=1920"
+        alt="Scenic Sri Lankan train crossing the Nine Arch Bridge surrounded by lush green hills in Ella"
         class="hero-bg-image"
       >
       <div class="hero-overlay" aria-hidden="true"></div>
 
       <div class="container position-relative hero-content-wrapper">
+        <!-- Breadcrumb Navigation -->
         <nav aria-label="Breadcrumb" class="mb-3">
-          <ol class="breadcrumb mb-0">
-            <li class="breadcrumb-item"><a href="../../index.html" class="text-white-50 text-decoration-none">Home</a></li>
-            <li class="breadcrumb-item"><a href="../../index.html#destinations" class="text-white-50 text-decoration-none">Destinations</a></li>
-            <li class="breadcrumb-item active text-warning" aria-current="page">Ella</li>
+          <ol class="breadcrumb destination-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../../index.html">Home</a></li>
+            <li class="breadcrumb-item"><a href="../../index.html#destinations">Destinations</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Ella</li>
           </ol>
         </nav>
 
-        <h1 class="destination-hero-title">Ella</h1>
-        <p class="destination-hero-subtitle">
-          Mountain scenery, tea plantations and unforgettable train journeys.
-        </p>
+        <div class="row">
+          <div class="col-lg-9">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="destination-hero-pill">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                Badulla District, Uva Province, Sri Lanka
+              </span>
+              <span class="destination-hero-pill">
+                <i class="bi bi-tree-fill me-1" aria-hidden="true"></i>
+                Nature &amp; Adventure
+              </span>
+            </div>
 
-        <div class="d-grid d-sm-flex flex-wrap gap-3">
-          <a href="../../index.html#plan-your-trip" class="btn btn-hero-primary">
-            Plan a Trip to Ella
-            <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
-          </a>
-          <a href="../../index.html#destinations" class="btn btn-hero-secondary">
-            All Destinations
-          </a>
+            <h1 class="destination-hero-title">Ella, Sri Lanka</h1>
+            <p class="destination-hero-subtitle">
+              Escape into the breathtaking hill country of Ella, a beautiful mountain destination famous for lush tea plantations, scenic train journeys, waterfalls, and unforgettable views.
+            </p>
+
+            <div class="d-grid d-sm-flex flex-wrap gap-3">
+              <a href="../../index.html#plan-your-trip" class="btn btn-hero-primary">
+                Plan Your Visit
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="#top-attractions" class="btn btn-hero-secondary">
+                Explore Attractions
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section-padding bg-white">
+    <!-- ==================== B. ABOUT ELLA ==================== -->
+    <section id="about-ella" class="section-padding bg-white" aria-labelledby="about-ella-heading">
       <div class="container">
-        <div class="destination-info-card">
-          <p class="section-eyebrow mb-2">DESTINATION PAGE STRUCTURE READY</p>
-          <h2 class="section-heading h3 mb-3">Discover Ella</h2>
-          <p class="text-muted mb-4">
-            This destination page is organized in <code>pages/destinations/ella.html</code> and connected to <code>css/style.css</code>, <code>css/destinations.css</code>, and <code>js/main.js</code>.
-          </p>
-          <a href="../tours/7-days-sri-lanka-highlights.html" class="btn btn-tour-outline">
-            View 7 Days Sri Lanka Highlights
-            <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
-          </a>
+        <div class="row g-4 g-lg-5 align-items-start">
+          <div class="col-12 col-lg-8">
+            <p class="section-eyebrow mb-2">ABOUT ELLA</p>
+            <h2 id="about-ella-heading" class="section-heading mb-3">A Misty Mountain Retreat in Sri Lanka&rsquo;s Hill Country</h2>
+            <p class="destination-body-text">
+              Tucked high in the Badulla District of Uva Province, <strong>Ella</strong> is a charming mountain town celebrated for its cool highland air, emerald valleys, and dramatic ridge views. Surrounded by rolling tea plantations, cloud-kissed peaks, and cascading waterfalls, Ella feels like a peaceful world of its own above Sri Lanka&rsquo;s southern plains.
+            </p>
+            <p class="destination-body-text">
+              International travelers love Ella for its effortless balance of outdoor adventure and laid-back village charm. Whether you are walking through fragrant tea estates, crossing historic stone railway bridges, or catching sunrise from a mountain summit, the scenery around every bend is truly memorable.
+            </p>
+            <p class="destination-body-text mb-0">
+              After days spent exploring trails and viewpoints, Ella&rsquo;s relaxed atmosphere invites you to slow down&mdash;enjoying fresh Ceylon tea, mountain breezes, and warm Sri Lankan hospitality in the heart of the highlands.
+            </p>
+          </div>
+
+          <aside class="col-12 col-lg-4" aria-label="Ella quick information">
+            <div class="destination-info-card">
+              <p class="section-eyebrow mb-2">QUICK INFORMATION</p>
+              <h3 class="h5 fw-bold mb-3" style="font-family: var(--bt-font-heading); color: var(--bt-green-dark);">Ella at a Glance</h3>
+              <ul class="list-unstyled destination-facts-list mb-4">
+                <li>
+                  <i class="bi bi-geo-alt" aria-hidden="true"></i>
+                  <div>
+                    <span class="destination-fact-label">Location</span>
+                    <span class="destination-fact-value">Badulla District, Uva Province, Sri Lanka</span>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-tree" aria-hidden="true"></i>
+                  <div>
+                    <span class="destination-fact-label">Category</span>
+                    <span class="destination-fact-value">Nature &amp; Adventure</span>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-compass" aria-hidden="true"></i>
+                  <div>
+                    <span class="destination-fact-label">Setting</span>
+                    <span class="destination-fact-value">Misty Highlands &amp; Tea Country</span>
+                  </div>
+                </li>
+                <li>
+                  <i class="bi bi-camera" aria-hidden="true"></i>
+                  <div>
+                    <span class="destination-fact-label">Known For</span>
+                    <span class="destination-fact-value">Nine Arch Bridge, Hiking Trails &amp; Scenic Trains</span>
+                  </div>
+                </li>
+              </ul>
+              <div class="d-grid">
+                <a href="../../index.html#plan-your-trip" class="btn btn-inquiry-submit">
+                  Plan Your Visit
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+                </a>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
+
+    <!-- ==================== C. TOP ATTRACTIONS ==================== -->
+    <section id="top-attractions" class="section-padding section-cream" aria-labelledby="attractions-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">MUST-SEE LANDMARKS</p>
+          <h2 id="attractions-heading" class="section-heading">Top Attractions in Ella</h2>
+          <p class="section-subtitle">
+            Discover iconic railway bridges, scenic mountain hikes, cascading waterfalls, and highland engineering marvels.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <!-- 1. Nine Arch Bridge -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="attraction-card">
+              <div class="attraction-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Nine_Arch_Bridge_Ella.jpg?width=900"
+                  alt="Nine Arch Bridge surrounded by lush green mountains and tea estates in Ella"
+                  class="attraction-card-img"
+                  loading="lazy"
+                >
+              </div>
+              <div class="attraction-card-body">
+                <h3 class="attraction-card-title">Nine Arch Bridge</h3>
+                <p class="attraction-card-desc">
+                  A classic stone-and-brick viaduct framed by dense jungle and tea hills, famous for scenic views and passing hill-country trains.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- 2. Little Adam's Peak -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="attraction-card">
+              <div class="attraction-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Little_Adam%27s_Peak,_Ella,_Sri_Lanka.jpg?width=900"
+                  alt="Scenic mountain ridge view of Little Adam's Peak in Ella, Sri Lanka"
+                  class="attraction-card-img"
+                  loading="lazy"
+                >
+              </div>
+              <div class="attraction-card-body">
+                <h3 class="attraction-card-title">Little Adam&rsquo;s Peak</h3>
+                <p class="attraction-card-desc">
+                  An accessible and rewarding ridge hike winding through lush tea plantations to panoramic vistas over Ella Gap and nearby peaks.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- 3. Ella Rock -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="attraction-card">
+              <div class="attraction-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ella_Rock,_Sri_Lanka.jpg?width=900"
+                  alt="Dramatic cliffside and green valley views of Ella Rock in Sri Lanka"
+                  class="attraction-card-img"
+                  loading="lazy"
+                >
+              </div>
+              <div class="attraction-card-body">
+                <h3 class="attraction-card-title">Ella Rock</h3>
+                <p class="attraction-card-desc">
+                  A popular highland trek leading through eucalyptus forest and scenic trails to an elevated cliffside overlooking the valley below.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- 4. Ravana Falls -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="attraction-card">
+              <div class="attraction-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ravana_falls.jpg?width=900"
+                  alt="Cascading waters of Ravana Falls tumbling down rocky cliffs near Ella"
+                  class="attraction-card-img"
+                  loading="lazy"
+                >
+              </div>
+              <div class="attraction-card-body">
+                <h3 class="attraction-card-title">Ravana Falls</h3>
+                <p class="attraction-card-desc">
+                  One of Sri Lanka&rsquo;s widest and most scenic roadside waterfalls, tumbling over dramatic rocky ledges just outside Ella town.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- 5. Demodara Railway Loop -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="attraction-card">
+              <div class="attraction-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Demodara_railway_loop.jpg?width=900"
+                  alt="Historic Demodara Railway Loop curving around the hillside near Ella, Sri Lanka"
+                  class="attraction-card-img"
+                  loading="lazy"
+                >
+              </div>
+              <div class="attraction-card-body">
+                <h3 class="attraction-card-title">Demodara Railway Loop</h3>
+                <p class="attraction-card-desc">
+                  A remarkable hill-country railway engineering feat where the track spirals around the mountain and passes beneath Demodara Station.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== D. THINGS TO DO ==================== -->
+    <section id="things-to-do" class="section-padding bg-white" aria-labelledby="things-to-do-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">EXPERIENCES IN ELLA</p>
+          <h2 id="things-to-do-heading" class="section-heading">Things to Do in Ella</h2>
+          <p class="section-subtitle">
+            Enjoy scenic walks, mountain hikes, cascading waterfalls, tea country trails, and unforgettable train rides.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-signpost-split"></i></span>
+              <div>
+                <h3 class="activity-title">Walk Across Nine Arch Bridge</h3>
+                <p class="activity-desc">
+                  Stroll along forest paths to admire the historic stone arches and watch trains pass over the lush green valley.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-sunrise"></i></span>
+              <div>
+                <h3 class="activity-title">Hike Little Adam&rsquo;s Peak</h3>
+                <p class="activity-desc">
+                  Follow gentle tea-estate trails to the summit ridge for crisp mountain air and sweeping sunrise or sunset views.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-compass"></i></span>
+              <div>
+                <h3 class="activity-title">Explore Ella Rock</h3>
+                <p class="activity-desc">
+                  Take on a longer, rewarding mountain hike for dramatic panoramic views across Ella Gap and the surrounding hills.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-droplet"></i></span>
+              <div>
+                <h3 class="activity-title">Visit Ravana Falls</h3>
+                <p class="activity-desc">
+                  Stop by this impressive multi-tiered waterfall along the Ella&ndash;Wellawaya road to enjoy the refreshing mountain mist.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-train-front"></i></span>
+              <div>
+                <h3 class="activity-title">Enjoy Scenic Train Journeys</h3>
+                <p class="activity-desc">
+                  Experience one of the world&rsquo;s most scenic railway routes winding past misty ridges, tunnels, and emerald tea valleys.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-cup-hot"></i></span>
+              <div>
+                <h3 class="activity-title">Explore Local Tea Plantations</h3>
+                <p class="activity-desc">
+                  Walk through scenic hillside tea gardens and learn how Sri Lanka&rsquo;s renowned high-grown Ceylon tea is cultivated.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== E. BEST TIME TO VISIT & F. TRAVEL TIPS ==================== -->
+    <section id="travel-guidance" class="section-padding section-cream" aria-labelledby="guidance-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">PLANNING YOUR VISIT</p>
+          <h2 id="guidance-heading" class="section-heading">Best Time to Visit &amp; Travel Tips</h2>
+          <p class="section-subtitle">
+            Seasonal guidance and practical safety tips for hiking, sightseeing, and enjoying Ella&rsquo;s highlands.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- E. Best Time to Visit -->
+          <div class="col-12 col-lg-5">
+            <div class="destination-tip-card">
+              <h3 class="destination-tip-title">
+                <i class="bi bi-sun-fill me-2" aria-hidden="true"></i>
+                Best Time to Visit
+              </h3>
+              <p class="destination-body-text">
+                Ella can be visited year-round thanks to its refreshing mountain elevation, which stays noticeably cooler than the coast. Many travelers favor the months between <strong>January and May</strong>, when clearer mornings often make hiking trails and ridge viewpoints especially enjoyable.
+              </p>
+              <p class="destination-body-text mb-0">
+                Hill-country weather can shift quickly in any season, with passing mist or afternoon rain showers bringing lush greenery to the valleys. Starting hikes early in the day is a great way to enjoy crisp views before afternoon clouds gather.
+              </p>
+            </div>
+          </div>
+
+          <!-- F. Travel Tips -->
+          <div class="col-12 col-lg-7">
+            <div class="destination-tip-card destination-tip-card-alt">
+              <h3 class="destination-tip-title">
+                <i class="bi bi-bag-check-fill me-2" aria-hidden="true"></i>
+                Travel Tips for Ella
+              </h3>
+              <ul class="list-unstyled destination-tip-list mb-0">
+                <li>
+                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                  <span>Wear comfortable hiking shoes with good grip for uneven mountain trails and stone steps.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                  <span>Pack light, breathable clothing for daytime walks along with a rain jacket or warm layer for misty mornings and evenings.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                  <span>Carry plenty of drinking water and sun protection (hat, sunglasses, sunscreen) on exposed ridge hikes.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                  <span>Check local hiking and trail conditions before starting, especially after rain.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                  <span>Follow railway safety rules near train tracks around Nine Arch Bridge and Demodara, and stay clear of active lines.</span>
+                </li>
+                <li>
+                  <i class="bi bi-check2-circle" aria-hidden="true"></i>
+                  <span>Respect nature and avoid littering&mdash;carry all wrappers and bottles back from trails and viewpoints.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== G. RELATED TOUR PACKAGES ==================== -->
+    <section id="related-tours" class="section-padding bg-white pb-4" aria-labelledby="related-tours-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">EXPLORE WITH BAWING TRAVELS</p>
+          <h2 id="related-tours-heading" class="section-heading">Tours Featuring Ella &amp; Southern Sri Lanka</h2>
+          <p class="section-subtitle">
+            Discover our customizable Sri Lanka itineraries that explore Ella&rsquo;s hill country and nearby southern highlights.
+          </p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+          <!-- Tour 1: 7 Days Sri Lanka Highlights -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="tour-card">
+              <div class="tour-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Ella_Nine_Arch_Bridge_Sri_Lanka.jpg?width=900"
+                  alt="Scenic Sri Lankan train crossing the Nine Arch Bridge surrounded by lush green hills in Ella"
+                  class="tour-card-img"
+                  loading="lazy"
+                >
+                <span class="tour-duration-badge">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>7 Days / 6 Nights
+                </span>
+              </div>
+              <div class="tour-card-body">
+                <h3 class="tour-card-title">7 Days Sri Lanka Highlights</h3>
+                <p class="tour-card-route">
+                  <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                  Colombo &bull; Kandy &bull; Sigiriya &bull; Ella &bull; Galle
+                </p>
+                <p class="tour-card-desc">
+                  Experience Sri Lanka&rsquo;s ancient heritage, misty mountains, scenic train journeys and beautiful southern coastline.
+                </p>
+                <a href="../tours/7-days-sri-lanka-highlights.html" class="btn btn-tour-outline mt-auto">
+                  View Tour
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour 2: 4 Days Wildlife Adventure -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="tour-card">
+              <div class="tour-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Elephants_playing_in_the_Yala_National_Park.jpg?width=900"
+                  alt="Wild Sri Lankan elephants in Yala National Park during a wildlife safari"
+                  class="tour-card-img"
+                  loading="lazy"
+                >
+                <span class="tour-duration-badge">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>4 Days / 3 Nights
+                </span>
+              </div>
+              <div class="tour-card-body">
+                <h3 class="tour-card-title">4 Days Wildlife Adventure</h3>
+                <p class="tour-card-route">
+                  <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                  Yala &bull; Udawalawe &bull; South Coast
+                </p>
+                <p class="tour-card-desc">
+                  Experience Sri Lanka&rsquo;s incredible wildlife, national parks and unforgettable safari adventures.
+                </p>
+                <a href="../tours/4-days-wildlife-adventure.html" class="btn btn-tour-outline mt-auto">
+                  View Tour
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+
+          <!-- Tour 3: 10 Days Island Explorer -->
+          <div class="col-12 col-md-6 col-lg-4">
+            <article class="tour-card">
+              <div class="tour-card-media">
+                <img
+                  src="https://commons.wikimedia.org/wiki/Special:FilePath/Mirissa_beach_Sri_Lanka_(29959458812).jpg?width=900"
+                  alt="Aerial view of palm-fringed tropical coastline and turquoise waters in southern Sri Lanka"
+                  class="tour-card-img"
+                  loading="lazy"
+                >
+                <span class="tour-duration-badge">
+                  <i class="bi bi-clock me-1" aria-hidden="true"></i>10 Days / 9 Nights
+                </span>
+              </div>
+              <div class="tour-card-body">
+                <h3 class="tour-card-title">10 Days Island Explorer</h3>
+                <p class="tour-card-route">
+                  <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                  Negombo &bull; Sigiriya &bull; Kandy &bull; Ella &bull; Yala &bull; Galle &bull; Mirissa
+                </p>
+                <p class="tour-card-desc">
+                  A complete Sri Lankan journey combining culture, nature, wildlife, mountains and tropical beaches.
+                </p>
+                <a href="../tours/10-days-island-explorer.html" class="btn btn-tour-outline mt-auto">
+                  View Tour
+                  <i class="bi bi-arrow-right ms-1" aria-hidden="true"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== H. CALL TO ACTION ==================== -->
+    <section id="destination-cta" class="section-padding bg-white" aria-labelledby="destination-cta-heading">
+      <div class="container">
+        <div class="contact-cta-banner text-center text-white position-relative overflow-hidden">
+          <div class="position-relative contact-cta-inner mx-auto">
+            <p class="section-eyebrow mb-2">ELLA, SRI LANKA</p>
+            <h2 id="destination-cta-heading" class="contact-cta-title">
+              Discover the Beauty of Ella
+            </h2>
+            <p class="contact-cta-text">
+              Let Bawing Travels help you explore Sri Lanka&rsquo;s beautiful hill country.
+            </p>
+            <div class="d-grid d-sm-flex flex-wrap justify-content-center gap-3">
+              <a href="../../index.html#plan-your-trip" class="btn btn-hero-primary">
+                Plan Your Trip
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i>
+              </a>
+              <a href="../../index.html#footer-contact" class="btn btn-hero-secondary">
+                Contact Us
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="site-footer text-light mt-auto">
     <div class="container py-5">
       <div class="row g-4 g-lg-5">
+
+        <!-- Column 1: Brand & Socials -->
         <div class="col-12 col-md-6 col-lg-3">
           <a href="../../index.html" class="footer-brand d-inline-flex flex-column text-decoration-none mb-3" aria-label="Bawing Travels Home">
             <span class="footer-brand-name">Bawing Travels</span>
@@ -130,19 +602,36 @@
           <p class="footer-description">
             Discover Sri Lanka with local expertise, comfortable travel and memorable experiences.
           </p>
+
+          <!-- Social Media Links (Placeholder # URLs until official links are added) -->
           <div class="d-flex align-items-center gap-2 mb-3" aria-label="Social media links">
-            <a href="#" class="footer-social-link" aria-label="Facebook (placeholder link)"><i class="bi bi-facebook" aria-hidden="true"></i></a>
-            <a href="#" class="footer-social-link" aria-label="Instagram (placeholder link)"><i class="bi bi-instagram" aria-hidden="true"></i></a>
-            <a href="#" class="footer-social-link" aria-label="TikTok (placeholder link)"><i class="bi bi-tiktok" aria-hidden="true"></i></a>
-            <a href="#" class="footer-social-link" aria-label="YouTube (placeholder link)"><i class="bi bi-youtube" aria-hidden="true"></i></a>
+            <a href="#" class="footer-social-link" aria-label="Facebook (placeholder link)">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="Instagram (placeholder link)">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="TikTok (placeholder link)">
+              <i class="bi bi-tiktok" aria-hidden="true"></i>
+            </a>
+            <a href="#" class="footer-social-link" aria-label="YouTube (placeholder link)">
+              <i class="bi bi-youtube" aria-hidden="true"></i>
+            </a>
           </div>
-          <a href="https://www.tripadvisor.com/Attraction_Review-g499081-d33040675-Reviews-Bawing_Travels-Wadduwa_Western_Province.html" target="_blank" rel="noopener noreferrer" class="footer-tripadvisor-link">
+
+          <a
+            href="https://www.tripadvisor.com/Attraction_Review-g499081-d33040675-Reviews-Bawing_Travels-Wadduwa_Western_Province.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="footer-tripadvisor-link"
+          >
             <i class="bi bi-patch-check-fill me-2" aria-hidden="true"></i>
             View us on Tripadvisor
             <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
           </a>
         </div>
 
+        <!-- Column 2: Explore -->
         <div class="col-12 col-md-6 col-lg-3">
           <h3 class="footer-heading">Explore</h3>
           <ul class="list-unstyled footer-links mb-0">
@@ -155,6 +644,7 @@
           </ul>
         </div>
 
+        <!-- Column 3: Popular Destinations -->
         <div class="col-12 col-md-6 col-lg-3">
           <h3 class="footer-heading">Popular Destinations</h3>
           <ul class="list-unstyled footer-links mb-0">
@@ -167,26 +657,48 @@
           </ul>
         </div>
 
+        <!-- Column 4: Contact -->
         <div class="col-12 col-md-6 col-lg-3" id="footer-contact">
           <h3 class="footer-heading">Contact Bawing Travels</h3>
           <ul class="list-unstyled footer-contact-list mb-3">
-            <li><i class="bi bi-envelope" aria-hidden="true"></i><span>Your Email Here</span></li>
-            <li><i class="bi bi-telephone" aria-hidden="true"></i><span>Your Phone Number</span></li>
-            <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Wadduwa, Sri Lanka</span></li>
+            <li>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <span>Your Email Here</span>
+            </li>
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <span>Your Phone Number</span>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span>Wadduwa, Sri Lanka</span>
+            </li>
           </ul>
-          <button type="button" class="btn btn-footer-whatsapp" aria-label="Chat on WhatsApp (business WhatsApp number to be added)" title="Add your official WhatsApp number here later">
+
+          <button
+            type="button"
+            class="btn btn-footer-whatsapp"
+            aria-label="Chat on WhatsApp (business WhatsApp number to be added)"
+            title="Add your official WhatsApp number here later"
+          >
             <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
             Chat on WhatsApp
           </button>
         </div>
+
       </div>
     </div>
 
+    <!-- Bottom Copyright Bar -->
     <div class="footer-bottom">
       <div class="container">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
-          <p class="mb-0">&copy; <span id="current-year">2026</span> Bawing Travels. All rights reserved.</p>
-          <p class="mb-0 footer-tagline-bottom">Made for exploring Sri Lanka.</p>
+          <p class="mb-0">
+            &copy; <span id="current-year">2026</span> Bawing Travels. All rights reserved.
+          </p>
+          <p class="mb-0 footer-tagline-bottom">
+            Made for exploring Sri Lanka.
+          </p>
         </div>
       </div>
     </div>
@@ -195,7 +707,7 @@
   <!-- Bootstrap 5 JS Bundle (includes Popper) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Custom JavaScript -->
+  <!-- Custom JavaScript (two levels up from pages/destinations/) -->
   <script src="../../js/main.js"></script>
 </body>
 </html>
