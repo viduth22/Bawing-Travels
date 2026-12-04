@@ -25,7 +25,9 @@ bawing-travels/
 │   │   ├── sigiriya.html
 │   │   ├── kandy.html
 │   │   ├── ella.html
-│   │   └── galle.html
+│   │   ├── galle.html
+│   │   ├── yala.html
+│   │   └── mirissa.html
 │   ├── about.html
 │   ├── contact.html
 │   ├── destinations.html
