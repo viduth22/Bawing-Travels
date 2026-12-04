@@ -4,8 +4,8 @@
    ========================================================================== */
 
 .destination-hero-section {
-  min-height: 60vh;
-  padding: 8.5rem 0 4rem;
+  min-height: 68vh;
+  padding: 8.5rem 0 4.5rem;
   background: linear-gradient(135deg, var(--bt-green-dark) 0%, var(--bt-green) 100%);
 }
 
@@ -14,11 +14,55 @@
     min-height: auto;
     padding: 7rem 0 3.5rem;
   }
+
+  .btn-hero-primary,
+  .btn-hero-secondary,
+  .btn-tour-outline {
+    min-height: 46px;
+  }
+}
+
+.destination-breadcrumb .breadcrumb-item,
+.destination-breadcrumb .breadcrumb-item a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+}
+
+.destination-breadcrumb .breadcrumb-item a:hover,
+.destination-breadcrumb .breadcrumb-item a:focus-visible {
+  color: var(--bt-gold);
+}
+
+.destination-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.destination-breadcrumb .breadcrumb-item.active {
+  color: var(--bt-gold);
+}
+
+.destination-hero-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.9rem;
+  border-radius: 50px;
+  background-color: rgba(9, 39, 29, 0.72);
+  border: 1px solid rgba(212, 162, 76, 0.45);
+  backdrop-filter: blur(6px);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--bt-white);
+}
+
+.destination-hero-pill .bi {
+  color: var(--bt-gold);
 }
 
 .destination-hero-title {
   font-family: var(--bt-font-heading);
-  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-size: clamp(2.2rem, 4.5vw, 3.75rem);
   font-weight: 700;
   line-height: 1.12;
   color: var(--bt-white);
@@ -27,11 +71,18 @@
 }
 
 .destination-hero-subtitle {
-  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.9);
-  max-width: 40rem;
-  margin-bottom: 1.75rem;
+  max-width: 42rem;
+  margin-bottom: 1.85rem;
+}
+
+/* About & Overview Layout */
+.destination-body-text {
+  font-size: 0.98rem;
+  line-height: 1.78;
+  color: var(--bt-muted);
 }
 
 .destination-info-card {
@@ -40,4 +91,189 @@
   background-color: var(--bt-cream);
   border: 1px solid rgba(15, 61, 46, 0.1);
   border-top: 4px solid var(--bt-gold);
+  box-shadow: 0 12px 30px rgba(15, 61, 46, 0.06);
+}
+
+.destination-facts-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid rgba(15, 61, 46, 0.08);
+}
+
+.destination-facts-list li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.destination-facts-list .bi {
+  color: var(--bt-gold);
+  font-size: 1.15rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.destination-fact-label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--bt-muted);
+}
+
+.destination-fact-value {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 600;
+  color: var(--bt-green-dark);
+}
+
+/* Top Attractions Cards */
+.attraction-card {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  overflow: hidden;
+  background-color: var(--bt-white);
+  border: 1px solid rgba(15, 61, 46, 0.08);
+  box-shadow: 0 10px 28px rgba(15, 61, 46, 0.06);
+  transition: transform var(--bt-transition), box-shadow var(--bt-transition);
+}
+
+.attraction-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 38px rgba(15, 61, 46, 0.12);
+}
+
+.attraction-card-media {
+  position: relative;
+  height: 220px;
+  overflow: hidden;
+  background-color: var(--bt-green-dark);
+}
+
+.attraction-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.attraction-card:hover .attraction-card-img {
+  transform: scale(1.06);
+}
+
+.attraction-card-body {
+  padding: 1.4rem 1.5rem 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.attraction-card-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.55rem;
+}
+
+.attraction-card-desc {
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}
+
+/* Things to Do Cards */
+.activity-card {
+  height: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.35rem 1.4rem;
+  border-radius: 16px;
+  background-color: var(--bt-white);
+  border: 1px solid rgba(15, 61, 46, 0.09);
+  border-left: 4px solid var(--bt-gold);
+  box-shadow: 0 8px 22px rgba(15, 61, 46, 0.04);
+}
+
+.activity-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--bt-cream);
+  color: var(--bt-green);
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.activity-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 0.35rem;
+}
+
+.activity-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--bt-muted);
+  margin-bottom: 0;
+}
+
+/* Best Time & Travel Tips Cards */
+.destination-tip-card {
+  height: 100%;
+  padding: 1.75rem;
+  border-radius: 18px;
+  background-color: var(--bt-cream);
+  border: 1px solid rgba(15, 61, 46, 0.1);
+}
+
+.destination-tip-card-alt {
+  background-color: #f3f9f6;
+  border-color: rgba(15, 61, 46, 0.16);
+}
+
+.destination-tip-title {
+  font-family: var(--bt-font-heading);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--bt-green-dark);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+}
+
+.destination-tip-title .bi {
+  color: var(--bt-gold);
+}
+
+.destination-tip-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.93rem;
+  line-height: 1.6;
+  color: var(--bt-charcoal);
+}
+
+.destination-tip-list li + li {
+  margin-top: 0.7rem;
+}
+
+.destination-tip-list .bi {
+  color: var(--bt-green);
+  font-size: 1.05rem;
+  margin-top: 0.12rem;
+  flex-shrink: 0;
 }
