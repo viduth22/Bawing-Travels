@@ -1,10 +1,19 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Plan your custom Sri Lanka trip with Bawing Travels. Request tailored itineraries, private transport, and airport transfers.">
+  <meta name="description"
+    content="Plan your custom Sri Lanka trip with Bawing Travels — request a personalised itinerary, private chauffeur-guided transport, wildlife safaris, and coastal stays.">
   <title>Plan Your Trip | Bawing Travels</title>
+
+  <!-- Google Fonts: Playfair Display (Headings) & Plus Jakarta Sans (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
 
   <!-- Bootstrap 5 CSS (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -12,24 +21,29 @@
   <!-- Bootstrap Icons (CDN) -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- Custom Stylesheet -->
+  <!-- Custom Stylesheets (one level up from pages/) -->
   <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/destinations.css">
 </head>
+
 <body>
 
   <!-- ==================== NAVBAR ==================== -->
   <header>
-    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top" aria-label="Main navigation">
+    <nav id="mainNavbar" class="navbar navbar-expand-lg fixed-top navbar-overlay" aria-label="Main navigation">
       <div class="container">
-        <a class="navbar-brand fw-bold" href="../index.html">
-          <i class="bi bi-compass me-1" aria-hidden="true"></i>
-          Bawing Travels
+        <a class="navbar-brand d-flex flex-column" href="../index.html" aria-label="Bawing Travels Home">
+          <span class="brand-name">Bawing Travels</span>
+          <span class="brand-tagline">Sri Lanka</span>
         </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar" aria-controls="mainNavbar" aria-expanded="false" aria-label="Toggle navigation">
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+          aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation menu">
           <span class="navbar-toggler-icon"></span>
         </button>
-        <div class="collapse navbar-collapse" id="mainNavbar">
-          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
             <li class="nav-item">
               <a class="nav-link" href="../index.html">Home</a>
             </li>
@@ -40,13 +54,17 @@
               <a class="nav-link" href="destinations.html">Destinations</a>
             </li>
             <li class="nav-item">
+              <a class="nav-link" href="../index.html#why-choose-bawing-travels">Experiences</a>
+            </li>
+            <li class="nav-item">
               <a class="nav-link" href="about.html">About Us</a>
             </li>
             <li class="nav-item">
               <a class="nav-link" href="contact.html">Contact</a>
             </li>
-            <li class="nav-item ms-lg-2">
-              <a class="btn btn-primary btn-sm active" aria-current="page" href="plan-your-trip.html">Plan Your Trip</a>
+            <li class="nav-item mt-2 mt-lg-0 ms-lg-3">
+              <a class="btn btn-nav-cta active" aria-current="page" href="plan-your-trip.html"
+                style="--bs-btn-active-bg: var(--bt-gold-hover); --bs-btn-active-border-color: var(--bt-gold-hover); --bs-btn-active-color: var(--bt-green-dark);">Plan Your Trip</a>
             </li>
           </ul>
         </div>
@@ -55,34 +73,615 @@
   </header>
 
   <!-- ==================== MAIN CONTENT ==================== -->
-  <main class="py-5">
-    <section class="container">
-      <h1 class="fw-bold">Plan Your Sri Lanka Trip</h1>
-      <p class="text-muted">
-        Starter page for the customized trip planner form (travel dates, group size, interests, and accommodation preferences).
-      </p>
+  <main>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section class="destination-hero-section position-relative d-flex align-items-end text-white overflow-hidden"
+      aria-label="Plan Your Trip overview">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Ella_Nine_Arch_Bridge_Sri_Lanka.jpg?width=1920"
+        alt="Scenic Sri Lankan train crossing the Nine Arch Bridge surrounded by lush green hills in Ella"
+        class="hero-bg-image">
+      <div class="hero-overlay" aria-hidden="true"></div>
+
+      <div class="container position-relative hero-content-wrapper">
+        <nav aria-label="Breadcrumb" class="mb-3">
+          <ol class="breadcrumb destination-breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Plan Your Trip</li>
+          </ol>
+        </nav>
+
+        <div class="row">
+          <div class="col-lg-9">
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="destination-hero-pill">
+                <i class="bi bi-sliders2 me-1" aria-hidden="true"></i>
+                Custom Sri Lanka Itineraries
+              </span>
+              <span class="destination-hero-pill">
+                <i class="bi bi-geo-alt-fill me-1" aria-hidden="true"></i>
+                Wadduwa, Sri Lanka
+              </span>
+            </div>
+
+            <h1 class="destination-hero-title">Plan Your Dream Sri Lankan Journey</h1>
+            <p class="destination-hero-subtitle">
+              Every traveller is different. Tell us what you love, and we&rsquo;ll help create a personalised Sri Lankan experience just for you.
+            </p>
+
+            <div class="d-grid d-sm-flex flex-wrap gap-3">
+              <a href="#trip-inquiry-section" class="btn btn-hero-primary">
+                Start Planning
+                <i class="bi bi-arrow-down ms-2" aria-hidden="true"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
+
+    <!-- ==================== 2. WHY PLAN WITH BAWING TRAVELS? ==================== -->
+    <section id="why-plan" class="section-padding bg-white" aria-labelledby="why-plan-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">TRAVEL YOUR WAY</p>
+          <h2 id="why-plan-heading" class="section-heading">Why Plan With Bawing Travels?</h2>
+          <p class="section-subtitle">
+            Thoughtfully crafted routes, local insight, and private travel arrangements built around how you want to explore Sri Lanka.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Benefit 1 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-sliders2"></i>
+              </div>
+              <h3 class="feature-card-title">Personalised Itineraries</h3>
+              <p class="feature-card-desc">
+                Routes tailored to your preferred travel dates, pace, accommodation style, and favorite Sri Lankan destinations.
+              </p>
+            </article>
+          </div>
+
+          <!-- Benefit 2 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-compass"></i>
+              </div>
+              <h3 class="feature-card-title">Local Travel Expertise</h3>
+              <p class="feature-card-desc">
+                Practical advice from a Sri Lankan team familiar with seasonal weather, scenic routes, heritage sites, and national parks.
+              </p>
+            </article>
+          </div>
+
+          <!-- Benefit 3 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-car-front"></i>
+              </div>
+              <h3 class="feature-card-title">Comfortable Private Transport</h3>
+              <p class="feature-card-desc">
+                Dedicated private vehicles for airport transfers and smooth point-to-point journeys at your own schedule.
+              </p>
+            </article>
+          </div>
+
+          <!-- Benefit 4 -->
+          <div class="col-12 col-md-6 col-lg-3">
+            <article class="feature-card">
+              <div class="feature-icon-box" aria-hidden="true">
+                <i class="bi bi-chat-heart"></i>
+              </div>
+              <h3 class="feature-card-title">Friendly Local Support</h3>
+              <p class="feature-card-desc">
+                Direct, attentive communication with our team from initial planning through every stage of your Sri Lankan holiday.
+              </p>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. HOW IT WORKS ==================== -->
+    <section id="how-it-works" class="section-padding section-cream" aria-labelledby="how-it-works-heading">
+      <div class="container">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">SIMPLE PLANNING PROCESS</p>
+          <h2 id="how-it-works-heading" class="section-heading">How It Works</h2>
+          <p class="section-subtitle">
+            Three clear steps to turn your Sri Lanka travel ideas into a personalised private itinerary.
+          </p>
+        </div>
+
+        <div class="row g-4">
+
+          <!-- Step 1 -->
+          <div class="col-12 col-md-4">
+            <article class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-pencil-square"></i></span>
+              <div>
+                <p class="section-eyebrow mb-1">STEP 01</p>
+                <h3 class="activity-title">Share Your Travel Plans</h3>
+                <p class="activity-desc">
+                  Tell us your dates, interests and preferences.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="col-12 col-md-4">
+            <article class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-map"></i></span>
+              <div>
+                <p class="section-eyebrow mb-1">STEP 02</p>
+                <h3 class="activity-title">Get Your Custom Itinerary</h3>
+                <p class="activity-desc">
+                  Our team prepares a travel plan based on your requirements.
+                </p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="col-12 col-md-4">
+            <article class="activity-card">
+              <span class="activity-icon" aria-hidden="true"><i class="bi bi-check2-circle"></i></span>
+              <div>
+                <p class="section-eyebrow mb-1">STEP 03</p>
+                <h3 class="activity-title">Confirm Your Journey</h3>
+                <p class="activity-desc">
+                  Discuss the details and finalise your trip with our team.
+                </p>
+              </div>
+            </article>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CUSTOM TRIP INQUIRY FORM ==================== -->
+    <section id="trip-inquiry-section" class="section-padding bg-white plan-trip-section position-relative overflow-hidden"
+      aria-labelledby="trip-inquiry-heading">
+      <div class="container position-relative">
+        <div class="text-center mx-auto section-header">
+          <p class="section-eyebrow">CUSTOM TRIP INQUIRY</p>
+          <h2 id="trip-inquiry-heading" class="section-heading">Tell Us About Your Sri Lanka Trip</h2>
+          <p class="section-subtitle">
+            Complete the form below to outline your ideal dates, destinations, and travel interests.
+          </p>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-9">
+            <div class="inquiry-card">
+              <p class="inquiry-required-note">
+                <span class="required-star" aria-hidden="true">*</span> Indicates required fields
+              </p>
+
+              <form id="tripInquiryForm" novalidate>
+                <div class="row g-3">
+
+                  <!-- Full Name (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="fullName" class="form-label">
+                      Full Name <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <input type="text" class="form-control inquiry-input" id="fullName" name="fullName"
+                      placeholder="Your full name" autocomplete="name" required aria-required="true"
+                      aria-describedby="fullNameError">
+                    <div id="fullNameError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Email Address (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="emailAddress" class="form-label">
+                      Email Address <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <input type="email" class="form-control inquiry-input" id="emailAddress" name="emailAddress"
+                      placeholder="you@example.com" autocomplete="email" required aria-required="true"
+                      aria-describedby="emailAddressError">
+                    <div id="emailAddressError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Country (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="country" class="form-label">
+                      Country <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <select class="form-select inquiry-input" id="country" name="country" autocomplete="country-name"
+                      required aria-required="true" aria-describedby="countryError">
+                      <option value="">Select your country</option>
+                      <option value="United Kingdom">United Kingdom</option>
+                      <option value="Germany">Germany</option>
+                      <option value="France">France</option>
+                      <option value="Netherlands">Netherlands</option>
+                      <option value="Australia">Australia</option>
+                      <option value="United States">United States</option>
+                      <option value="Canada">Canada</option>
+                      <option value="India">India</option>
+                      <option value="Switzerland">Switzerland</option>
+                      <option value="Italy">Italy</option>
+                      <option value="Spain">Spain</option>
+                      <option value="Other">Other Country</option>
+                    </select>
+                    <div id="countryError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Number of Travelers (Required) -->
+                  <div class="col-12 col-md-6">
+                    <label for="travelers" class="form-label">
+                      Number of Travelers <span class="required-star" aria-hidden="true">*</span>
+                    </label>
+                    <select class="form-select inquiry-input" id="travelers" name="travelers" required
+                      aria-required="true" aria-describedby="travelersError">
+                      <option value="">Select number of travelers</option>
+                      <option value="1">1</option>
+                      <option value="2">2</option>
+                      <option value="3">3</option>
+                      <option value="4">4</option>
+                      <option value="5">5</option>
+                      <option value="6">6</option>
+                      <option value="7">7</option>
+                      <option value="8">8</option>
+                      <option value="9">9</option>
+                      <option value="10+">10+</option>
+                    </select>
+                    <div id="travelersError" class="inquiry-error" role="alert"></div>
+                  </div>
+
+                  <!-- Preferred Travel Start Date (Optional) -->
+                  <div class="col-12 col-md-6">
+                    <label for="travelDate" class="form-label">
+                      Preferred Travel Start Date <span class="optional-tag">(Optional)</span>
+                    </label>
+                    <input type="date" class="form-control inquiry-input" id="travelDate" name="travelDate">
+                  </div>
+
+                  <!-- Number of Days (Optional) -->
+                  <div class="col-12 col-md-6">
+                    <label for="tripDays" class="form-label">
+                      Number of Days <span class="optional-tag">(Optional)</span>
+                    </label>
+                    <input type="number" class="form-control inquiry-input" id="tripDays" name="tripDays" min="1"
+                      max="60" placeholder="e.g., 7">
+                  </div>
+
+                  <!-- Destinations Interested In (Checkboxes) -->
+                  <div class="col-12">
+                    <fieldset class="inquiry-fieldset">
+                      <legend class="form-label mb-2">
+                        Destinations Interested In <span class="optional-tag">(Optional)</span>
+                      </legend>
+                      <div class="row g-2">
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Sigiriya" id="destSigiriya"
+                              name="destinations">
+                            <label class="form-check-label" for="destSigiriya">Sigiriya</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Kandy" id="destKandy"
+                              name="destinations">
+                            <label class="form-check-label" for="destKandy">Kandy</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Ella" id="destElla"
+                              name="destinations">
+                            <label class="form-check-label" for="destElla">Ella</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Galle" id="destGalle"
+                              name="destinations">
+                            <label class="form-check-label" for="destGalle">Galle</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Yala" id="destYala"
+                              name="destinations">
+                            <label class="form-check-label" for="destYala">Yala</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Mirissa" id="destMirissa"
+                              name="destinations">
+                            <label class="form-check-label" for="destMirissa">Mirissa</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Other" id="destOther"
+                              name="destinations">
+                            <label class="form-check-label" for="destOther">Other</label>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <!-- Travel Interests (Checkboxes) -->
+                  <div class="col-12">
+                    <fieldset class="inquiry-fieldset">
+                      <legend class="form-label mb-2">
+                        Travel Interests <span class="optional-tag">(Optional)</span>
+                      </legend>
+                      <div class="row g-2">
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Culture" id="interestCulture"
+                              name="interests">
+                            <label class="form-check-label" for="interestCulture">Culture</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Wildlife" id="interestWildlife"
+                              name="interests">
+                            <label class="form-check-label" for="interestWildlife">Wildlife</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Beaches" id="interestBeaches"
+                              name="interests">
+                            <label class="form-check-label" for="interestBeaches">Beaches</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Adventure" id="interestAdventure"
+                              name="interests">
+                            <label class="form-check-label" for="interestAdventure">Adventure</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Nature" id="interestNature"
+                              name="interests">
+                            <label class="form-check-label" for="interestNature">Nature</label>
+                          </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-4">
+                          <div class="form-check inquiry-check">
+                            <input class="form-check-input" type="checkbox" value="Honeymoon" id="interestHoneymoon"
+                              name="interests">
+                            <label class="form-check-label" for="interestHoneymoon">Honeymoon</label>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                  </div>
+
+                  <!-- Additional Requirements / Message (Optional) -->
+                  <div class="col-12">
+                    <label for="specialRequests" class="form-label">
+                      Additional Requirements / Message <span class="optional-tag">(Optional)</span>
+                    </label>
+                    <textarea class="form-control inquiry-input" id="specialRequests" name="specialRequests" rows="4"
+                      placeholder="Share your preferred places, airport transfer needs, accommodation style, or any special requests..."></textarea>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="col-12 pt-1">
+                    <button type="submit" class="btn btn-inquiry-submit w-100">
+                      Submit Inquiry
+                      <i class="bi bi-send ms-2" aria-hidden="true"></i>
+                    </button>
+                  </div>
+
+                </div>
+              </form>
+
+              <!-- Client-Side Demo Alert (Front-End Preview Only) -->
+              <div id="tripInquirySuccess" class="inquiry-success-alert d-none mt-4" role="status" aria-live="polite">
+                <div class="d-flex align-items-start gap-3">
+                  <i class="bi bi-check-circle-fill inquiry-success-icon" aria-hidden="true"></i>
+                  <div>
+                    <p class="fw-semibold mb-1">
+                      Thank you! Your trip inquiry details have been validated in the browser.
+                    </p>
+                    <p class="small mb-0 opacity-75">
+                      Front-end preview: No server or email delivery is connected yet, and no booking is confirmed. To send your inquiry directly to our team, please reach us via WhatsApp or Email below.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. CONTACT SUPPORT SECTION ==================== -->
+    <section id="contact-support" class="section-padding section-cream" aria-labelledby="contact-support-heading">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10 col-xl-9">
+            <div class="destination-info-card">
+              <div class="row g-4 align-items-center">
+                <div class="col-12 col-lg-6">
+                  <p class="section-eyebrow mb-2">DIRECT ASSISTANCE</p>
+                  <h2 id="contact-support-heading" class="section-heading mb-3">
+                    Need Help Planning Your Trip?
+                  </h2>
+                  <p class="destination-body-text mb-0">
+                    Prefer to message our team directly? Reach out on WhatsApp or Email and share your preferred dates, group size, and places you would like to visit.
+                  </p>
+                </div>
+
+                <div class="col-12 col-lg-6">
+                  <ul class="list-unstyled destination-facts-list mb-4">
+                    <li>
+                      <i class="bi bi-whatsapp" aria-hidden="true"></i>
+                      <div>
+                        <span class="destination-fact-label">WhatsApp</span>
+                        <a href="https://wa.me/94775957830" target="_blank" rel="noopener noreferrer"
+                          class="destination-fact-value text-decoration-none">+94775957830</a>
+                      </div>
+                    </li>
+                    <li>
+                      <i class="bi bi-envelope" aria-hidden="true"></i>
+                      <div>
+                        <span class="destination-fact-label">Email</span>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bawingtravels@gmail.com"
+                          target="_blank" rel="noopener noreferrer"
+                          class="destination-fact-value text-decoration-none">bawingtravels@gmail.com</a>
+                      </div>
+                    </li>
+                  </ul>
+
+                  <div class="d-grid d-sm-flex flex-wrap gap-2">
+                    <a href="https://wa.me/94775957830" target="_blank" rel="noopener noreferrer"
+                      class="btn btn-footer-whatsapp">
+                      <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+                      Chat on WhatsApp
+                    </a>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bawingtravels@gmail.com"
+                      target="_blank" rel="noopener noreferrer" class="btn btn-tour-outline">
+                      Email Bawing Travels
+                      <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="bg-dark text-light py-4 mt-auto">
-    <div class="container">
-      <div class="row gy-3 align-items-center">
-        <div class="col-md-6">
-          <p class="mb-0 fw-semibold">Bawing Travels</p>
-          <small class="text-secondary">Sri Lanka Private Tours &amp; Travel Services &bull; Wadduwa, Sri Lanka</small>
+  <!-- ==================== 6. FOOTER ==================== -->
+  <footer class="site-footer text-light mt-auto">
+    <div class="container py-5">
+      <div class="row g-4 g-lg-5">
+
+        <!-- Column 1: Brand & Socials -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <a href="../index.html" class="footer-brand d-inline-flex flex-column text-decoration-none mb-3"
+            aria-label="Bawing Travels Home">
+            <span class="footer-brand-name">Bawing Travels</span>
+            <span class="footer-brand-tagline">SRI LANKA</span>
+          </a>
+          <p class="footer-description">
+            Discover Sri Lanka with local expertise, comfortable travel and memorable experiences.
+          </p>
+
+          <!-- Social Media Links -->
+          <div class="d-flex align-items-center gap-2 mb-3" aria-label="Social media links">
+            <a href="https://www.facebook.com/share/1E82XU3qu6/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-link" aria-label="Facebook">
+              <i class="bi bi-facebook" aria-hidden="true"></i>
+            </a>
+            <a href="https://www.instagram.com/bawing_travels/" target="_blank" rel="noopener noreferrer"
+              class="footer-social-link" aria-label="Instagram">
+              <i class="bi bi-instagram" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <a href="https://www.tripadvisor.com/Attraction_Review-g499081-d33040675-Reviews-Bawing_Travels-Wadduwa_Western_Province.html"
+            target="_blank" rel="noopener noreferrer" class="footer-tripadvisor-link">
+            <i class="bi bi-patch-check-fill me-2" aria-hidden="true"></i>
+            View us on Tripadvisor
+            <i class="bi bi-box-arrow-up-right ms-1" aria-hidden="true"></i>
+          </a>
         </div>
-        <div class="col-md-6 text-md-end">
-          <small class="text-secondary">&copy; <span id="current-year">2026</span> Bawing Travels. All rights reserved.</small>
+
+        <!-- Column 2: Explore -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3 class="footer-heading">Explore</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="tours.html">Tours</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="../index.html#why-choose-bawing-travels">Experiences</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Popular Destinations -->
+        <div class="col-12 col-md-6 col-lg-3">
+          <h3 class="footer-heading">Popular Destinations</h3>
+          <ul class="list-unstyled footer-links mb-0">
+            <li><a href="destinations/sigiriya.html">Sigiriya</a></li>
+            <li><a href="destinations/kandy.html">Kandy</a></li>
+            <li><a href="destinations/ella.html">Ella</a></li>
+            <li><a href="destinations/galle.html">Galle</a></li>
+            <li><a href="destinations/yala.html">Yala</a></li>
+            <li><a href="destinations/mirissa.html">Mirissa</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Contact -->
+        <div class="col-12 col-md-6 col-lg-3" id="footer-contact">
+          <h3 class="footer-heading">Contact Bawing Travels</h3>
+          <ul class="list-unstyled footer-contact-list mb-3">
+            <li>
+              <i class="bi bi-envelope" aria-hidden="true"></i>
+              <a href="https://mail.google.com/mail/?view=cm&fs=1&to=bawingtravels@gmail.com" target="_blank"
+                rel="noopener noreferrer" class="text-reset text-decoration-none">bawingtravels@gmail.com</a>
+            </li>
+            <li>
+              <i class="bi bi-telephone" aria-hidden="true"></i>
+              <a href="tel:+94775957830" class="text-reset text-decoration-none">+94 77 595 7830</a>
+            </li>
+            <li>
+              <i class="bi bi-geo-alt" aria-hidden="true"></i>
+              <span>Wadduwa, Sri Lanka</span>
+            </li>
+          </ul>
+
+          <a href="https://wa.me/94775957830" target="_blank" rel="noopener noreferrer"
+            class="btn btn-footer-whatsapp" aria-label="Chat on WhatsApp with Bawing Travels">
+            <i class="bi bi-whatsapp me-2" aria-hidden="true"></i>
+            Chat on WhatsApp
+          </a>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Bottom Copyright Bar -->
+    <div class="footer-bottom">
+      <div class="container">
+        <div
+          class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 text-center text-md-start">
+          <p class="mb-0">
+            &copy; <span id="current-year">2026</span> Bawing Travels. All rights reserved.
+          </p>
+          <p class="mb-0 footer-tagline-bottom">
+            Made for exploring Sri Lanka.
+          </p>
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Bootstrap 5 JS Bundle (CDN) -->
+  <!-- Bootstrap 5 JS Bundle (includes Popper) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
-  <!-- Custom JavaScript -->
+  <!-- Custom JavaScript (one level up from pages/) -->
   <script src="../js/main.js"></script>
+  <script src="../js/form.js"></script>
 </body>
+
 </html>
