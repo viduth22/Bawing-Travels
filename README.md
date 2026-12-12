@@ -17,10 +17,10 @@ bawing-travels/
 ├── index.html
 ├── pages/
 │   ├── tours/
-│   │   ├── 7-days-sri-lanka-highlights.html
-│   │   ├── 5-days-cultural-escape.html
-│   │   ├── 4-days-wildlife-adventure.html
-│   │   └── 10-days-island-explorer.html
+│   │   ├── 5-days-sri-lanka-highlights.html
+│   │   ├── 7-days-sri-lanka-explorer.html
+│   │   ├── 10-days-sri-lanka-discovery.html
+│   │   └── 12-days-sri-lanka-grand-island-tour.html
 │   ├── destinations/
 │   │   ├── sigiriya.html
 │   │   ├── kandy.html
