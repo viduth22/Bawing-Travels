@@ -343,7 +343,9 @@
                     <label for="travelDate" class="form-label">
                       Preferred Travel Start Date <span class="optional-tag">(Optional)</span>
                     </label>
-                    <input type="date" class="form-control inquiry-input" id="travelDate" name="travelDate">
+                    <input type="date" class="form-control inquiry-input" id="travelDate" name="travelDate"
+                      aria-describedby="travelDateError">
+                    <div id="travelDateError" class="inquiry-error" role="alert"></div>
                   </div>
 
                   <!-- Number of Days (Optional) -->
@@ -352,7 +354,8 @@
                       Number of Days <span class="optional-tag">(Optional)</span>
                     </label>
                     <input type="number" class="form-control inquiry-input" id="tripDays" name="tripDays" min="1"
-                      max="60" placeholder="e.g., 7">
+                      max="60" placeholder="e.g., 7" aria-describedby="tripDaysError">
+                    <div id="tripDaysError" class="inquiry-error" role="alert"></div>
                   </div>
 
                   <!-- Destinations Interested In (Checkboxes) -->
@@ -607,7 +610,7 @@
 
         <!-- Column 2: Explore -->
         <div class="col-12 col-md-6 col-lg-3">
-          <h3 class="footer-heading">Explore</h3>
+          <h2 class="footer-heading">Explore</h2>
           <ul class="list-unstyled footer-links mb-0">
             <li><a href="../index.html">Home</a></li>
             <li><a href="tours.html">Tours</a></li>
@@ -620,7 +623,7 @@
 
         <!-- Column 3: Popular Destinations -->
         <div class="col-12 col-md-6 col-lg-3">
-          <h3 class="footer-heading">Popular Destinations</h3>
+          <h2 class="footer-heading">Popular Destinations</h2>
           <ul class="list-unstyled footer-links mb-0">
             <li><a href="destinations/sigiriya.html">Sigiriya</a></li>
             <li><a href="destinations/kandy.html">Kandy</a></li>
@@ -633,7 +636,7 @@
 
         <!-- Column 4: Contact -->
         <div class="col-12 col-md-6 col-lg-3" id="footer-contact">
-          <h3 class="footer-heading">Contact Bawing Travels</h3>
+          <h2 class="footer-heading">Contact Bawing Travels</h2>
           <ul class="list-unstyled footer-contact-list mb-3">
             <li>
               <i class="bi bi-envelope" aria-hidden="true"></i>

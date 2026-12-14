@@ -1,7 +1,7 @@
 /* ==========================================================================
    Bawing Travels - Form Validation JavaScript
    Handles client-side validation and demo submission for:
-   1. #tripInquiryForm (index.html)
+   1. #tripInquiryForm (index.html and pages/plan-your-trip.html)
    2. #contactForm (pages/contact.html)
    ========================================================================== */
 
@@ -30,6 +30,14 @@ document.addEventListener("DOMContentLoaded", function () {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue);
   };
 
+  const getTodayLocalISO = function () {
+    const now = new Date();
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+    return year + "-" + month + "-" + day;
+  };
+
   // Helper to attach live error clearing + submit validation to any form
   const setupDemoForm = function (formEl, successEl, fieldsConfig) {
     if (!formEl) {
@@ -38,8 +46,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     fieldsConfig.forEach(function (item) {
       if (item.el) {
-        item.el.addEventListener(item.evt, function () {
-          clearFieldError(item.el, item.errorId);
+        const events = Array.isArray(item.evt) ? item.evt : [item.evt];
+        events.forEach(function (eventName) {
+          item.el.addEventListener(eventName, function () {
+            clearFieldError(item.el, item.errorId);
+          });
         });
       }
     });
@@ -57,7 +68,7 @@ document.addEventListener("DOMContentLoaded", function () {
         if (!item.el) {
           return;
         }
-        const errorMessage = item.validate(item.el.value);
+        const errorMessage = item.validate(item.el.value, item.el);
         if (errorMessage) {
           showFieldError(item.el, item.errorId, errorMessage);
           firstInvalidField = firstInvalidField || item.el;
@@ -80,9 +91,14 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   };
 
-  // 1. Homepage Plan Your Trip Form (#tripInquiryForm)
+  // 1. Custom Trip Inquiry Form (#tripInquiryForm on index.html and pages/plan-your-trip.html)
   const tripInquiryForm = document.getElementById("tripInquiryForm");
   if (tripInquiryForm) {
+    const travelDateEl = document.getElementById("travelDate");
+    if (travelDateEl) {
+      travelDateEl.setAttribute("min", getTodayLocalISO());
+    }
+
     setupDemoForm(
       tripInquiryForm,
       document.getElementById("tripInquirySuccess"),
@@ -123,6 +139,45 @@ document.addEventListener("DOMContentLoaded", function () {
           evt: "change",
           validate: function (val) {
             return val ? "" : "Please select the number of travelers.";
+          }
+        },
+        {
+          el: travelDateEl,
+          errorId: "travelDateError",
+          evt: ["input", "change"],
+          validate: function (val, el) {
+            if (el && el.validity && el.validity.badInput) {
+              return "Please enter a valid travel start date.";
+            }
+            const trimmed = val.trim();
+            if (!trimmed) {
+              return "";
+            }
+            return trimmed < getTodayLocalISO()
+              ? "Please select today or a future travel start date."
+              : "";
+          }
+        },
+        {
+          el: document.getElementById("tripDays"),
+          errorId: "tripDaysError",
+          evt: ["input", "change"],
+          validate: function (val, el) {
+            if (el && el.validity && el.validity.badInput) {
+              return "Please enter a number of days between 1 and 60.";
+            }
+            const trimmed = val.trim();
+            if (!trimmed) {
+              return "";
+            }
+            if (!/^\d+$/.test(trimmed)) {
+              return "Please enter a whole number of days between 1 and 60.";
+            }
+            const days = Number(trimmed);
+            if (days < 1 || days > 60) {
+              return "Please enter a number of days between 1 and 60.";
+            }
+            return "";
           }
         }
       ]
