@@ -1,0 +1,16 @@
+{
+  "name": "bawing-travels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bawing Travels website with secure server-side inquiry email delivery and optional WhatsApp follow-up",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node tests/inquiry.test.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

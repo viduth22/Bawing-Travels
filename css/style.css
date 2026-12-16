@@ -1217,7 +1217,17 @@ section[id] {
   box-shadow: 0 12px 26px rgba(15, 61, 46, 0.22);
 }
 
-/* Success Alert */
+.btn-inquiry-submit:disabled {
+  background-color: var(--bt-green);
+  border-color: var(--bt-green);
+  color: var(--bt-white);
+  opacity: 0.78;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Success & Submission Error Alerts */
 .inquiry-success-alert {
   padding: 1.15rem 1.25rem;
   border-radius: 14px;
@@ -1230,6 +1240,22 @@ section[id] {
 .inquiry-success-icon {
   font-size: 1.45rem;
   color: var(--bt-green);
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+
+.inquiry-error-alert {
+  padding: 1.15rem 1.25rem;
+  border-radius: 14px;
+  background-color: #fdf2f2;
+  border: 1px solid rgba(180, 35, 24, 0.24);
+  border-left: 4px solid #b42318;
+  color: #7a271a;
+}
+
+.inquiry-error-alert-icon {
+  font-size: 1.45rem;
+  color: #b42318;
   flex-shrink: 0;
   margin-top: 0.1rem;
 }

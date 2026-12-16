@@ -1,17 +1,25 @@
 /* ==========================================================================
-   Bawing Travels - Form Validation JavaScript
-   Handles client-side validation and demo submission for:
+   Bawing Travels - Form Validation & Gmail Compose Inquiry JavaScript
+   Handles client-side validation, Gmail Compose URL generation, popup-block
+   fallback handling, and optional user-triggered WhatsApp follow-up for:
    1. #tripInquiryForm (index.html and pages/plan-your-trip.html)
    2. #contactForm (pages/contact.html)
    ========================================================================== */
 
 document.addEventListener("DOMContentLoaded", function () {
+  const GMAIL_BASE_URL = "https://mail.google.com/mail/?view=cm&fs=1&to=bawingtravels@gmail.com";
+  const GMAIL_SUBJECT = "New Sri Lanka Tour Inquiry - Bawing Travels";
+  const WHATSAPP_NUMBER = "94775957830";
+
   const showFieldError = function (field, errorId, message) {
     const errorEl = document.getElementById(errorId);
     field.classList.add("is-invalid");
     field.setAttribute("aria-invalid", "true");
     if (errorEl) {
-      errorEl.innerHTML = '<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i><span>' + message + "</span>";
+      errorEl.innerHTML =
+        '<i class="bi bi-exclamation-circle-fill" aria-hidden="true"></i><span>' +
+        message +
+        "</span>";
       errorEl.classList.add("visible");
     }
   };
@@ -38,11 +46,114 @@ document.addEventListener("DOMContentLoaded", function () {
     return year + "-" + month + "-" + day;
   };
 
-  // Helper to attach live error clearing + submit validation to any form
-  const setupDemoForm = function (formEl, successEl, fieldsConfig) {
+  const getCheckedValues = function (formEl, fieldName) {
+    const checked = formEl.querySelectorAll('input[name="' + fieldName + '"]:checked');
+    return Array.prototype.map.call(checked, function (el) {
+      return el.value;
+    });
+  };
+
+  const buildGmailComposeUrl = function (bodyText) {
+    const params = new URLSearchParams({
+      su: GMAIL_SUBJECT,
+      body: bodyText
+    });
+    return GMAIL_BASE_URL + "&" + params.toString();
+  };
+
+  const getTripDaysText = function (payload) {
+    if (payload.tripDays) {
+      return payload.tripDays + (payload.tripDays === "1" ? " day" : " days");
+    }
+    return payload.tripDuration || "Not specified";
+  };
+
+  const buildTripEmailBody = function (payload) {
+    const lines = [
+      "Hello Bawing Travels,",
+      "",
+      "New Sri Lanka Tour Inquiry:",
+      "",
+      "Full Name: " + payload.fullName,
+      "Email Address: " + payload.emailAddress,
+      "Country: " + payload.country,
+      "Number of Travelers: " + payload.travelers,
+      "Preferred Travel Date: " + (payload.travelDate || "Not specified"),
+      "Number of Days: " + getTripDaysText(payload),
+      "Selected Destinations: " +
+        (payload.destinations.length > 0 ? payload.destinations.join(", ") : "None selected"),
+      "Selected Travel Interests: " +
+        (payload.interests.length > 0 ? payload.interests.join(", ") : "None selected"),
+      "Special Requests: " + (payload.specialRequests || "None provided")
+    ];
+
+    return lines.join("\n");
+  };
+
+  const buildTripWhatsAppUrl = function (payload) {
+    const lines = [
+      "Hello Bawing Travels, here is my Sri Lanka trip inquiry:",
+      "",
+      "Full Name: " + payload.fullName,
+      "Email Address: " + payload.emailAddress,
+      "Country: " + payload.country,
+      "Number of Travelers: " + payload.travelers,
+      "Preferred Travel Date: " + (payload.travelDate || "Not specified"),
+      "Number of Days: " + getTripDaysText(payload),
+      "Selected Destinations: " +
+        (payload.destinations.length > 0 ? payload.destinations.join(", ") : "None selected"),
+      "Selected Travel Interests: " +
+        (payload.interests.length > 0 ? payload.interests.join(", ") : "None selected"),
+      "Special Requests: " + (payload.specialRequests || "None provided")
+    ];
+
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  };
+
+  const buildContactEmailBody = function (payload) {
+    const lines = [
+      "Hello Bawing Travels,",
+      "",
+      "New Contact Inquiry:",
+      "",
+      "Full Name: " + payload.fullName,
+      "Email Address: " + payload.email,
+      "Phone Number: " + (payload.phone || "Not provided"),
+      "Travel Destination: " + payload.destination,
+      "Subject: " + payload.subject,
+      "Message: " + payload.message
+    ];
+
+    return lines.join("\n");
+  };
+
+  const buildContactWhatsAppUrl = function (payload) {
+    const lines = [
+      "Hello Bawing Travels, here is my contact inquiry:",
+      "",
+      "Full Name: " + payload.fullName,
+      "Email Address: " + payload.email,
+      "Phone Number: " + (payload.phone || "Not provided"),
+      "Travel Destination: " + payload.destination,
+      "Subject: " + payload.subject,
+      "Message: " + payload.message
+    ];
+
+    return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(lines.join("\n"));
+  };
+
+  const setupInquiryForm = function (options) {
+    const formEl = options.formEl;
     if (!formEl) {
       return;
     }
+
+    const successEl = options.successEl;
+    const errorAlertEl = options.errorAlertEl;
+    const errorAlertMsgEl = options.errorAlertMsgEl;
+    const gmailFallbackBtn = options.gmailFallbackBtn;
+    const whatsappBtn = options.whatsappBtn;
+    const fieldsConfig = options.fieldsConfig;
 
     fieldsConfig.forEach(function (item) {
       if (item.el) {
@@ -55,12 +166,36 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
+    const showOpenError = function (message, gmailUrl) {
+      if (errorAlertMsgEl) {
+        errorAlertMsgEl.textContent = message;
+      }
+      if (gmailFallbackBtn) {
+        gmailFallbackBtn.setAttribute("href", gmailUrl || GMAIL_BASE_URL);
+        gmailFallbackBtn.classList.remove("d-none");
+      }
+      if (errorAlertEl) {
+        errorAlertEl.classList.remove("d-none");
+        errorAlertEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    };
+
     formEl.addEventListener("submit", function (event) {
-      // Always prevent real form submission (no backend/API connected)
       event.preventDefault();
 
       if (successEl) {
         successEl.classList.add("d-none");
+      }
+      if (errorAlertEl) {
+        errorAlertEl.classList.add("d-none");
+      }
+      if (gmailFallbackBtn) {
+        gmailFallbackBtn.classList.add("d-none");
+        gmailFallbackBtn.setAttribute("href", GMAIL_BASE_URL);
+      }
+      if (whatsappBtn) {
+        whatsappBtn.classList.add("d-none");
+        whatsappBtn.setAttribute("href", "https://wa.me/" + WHATSAPP_NUMBER);
       }
 
       let firstInvalidField = null;
@@ -82,12 +217,47 @@ document.addEventListener("DOMContentLoaded", function () {
         return;
       }
 
-      // Show front-end demo success alert and reset inputs
+      const payload = options.collectPayload();
+      const gmailUrl = buildGmailComposeUrl(options.buildEmailBody(payload));
+      const whatsappUrl = options.buildWhatsAppUrl(payload);
+
+      let gmailWindow = null;
+      try {
+        gmailWindow = window.open(gmailUrl, "_blank");
+      } catch (err) {
+        gmailWindow = null;
+      }
+
+      const openedSuccessfully = Boolean(gmailWindow && gmailWindow.closed !== true);
+      if (!openedSuccessfully) {
+        showOpenError(
+          "We could not open a new Gmail tab automatically (your browser may have blocked the pop-up). Your entered details are preserved—please allow pop-ups and try again, or click Open Gmail Draft below.",
+          gmailUrl
+        );
+        return;
+      }
+
+      try {
+        gmailWindow.opener = null;
+        if (typeof gmailWindow.focus === "function") {
+          gmailWindow.focus();
+        }
+      } catch (err) {
+        // Ignore cross-origin window property restrictions
+      }
+
+      // Only clear the form after the Gmail compose tab has opened successfully
+      formEl.reset();
+
+      if (whatsappBtn) {
+        whatsappBtn.setAttribute("href", whatsappUrl);
+        whatsappBtn.classList.remove("d-none");
+      }
+
       if (successEl) {
         successEl.classList.remove("d-none");
         successEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
       }
-      formEl.reset();
     });
   };
 
@@ -99,12 +269,24 @@ document.addEventListener("DOMContentLoaded", function () {
       travelDateEl.setAttribute("min", getTodayLocalISO());
     }
 
-    setupDemoForm(
-      tripInquiryForm,
-      document.getElementById("tripInquirySuccess"),
-      [
+    const fullNameEl = document.getElementById("fullName");
+    const emailAddressEl = document.getElementById("emailAddress");
+    const countryEl = document.getElementById("country");
+    const travelersEl = document.getElementById("travelers");
+    const tripDaysEl = document.getElementById("tripDays");
+    const tripDurationEl = document.getElementById("tripDuration");
+    const specialRequestsEl = document.getElementById("specialRequests");
+
+    setupInquiryForm({
+      formEl: tripInquiryForm,
+      successEl: document.getElementById("tripInquirySuccess"),
+      errorAlertEl: document.getElementById("tripInquiryError"),
+      errorAlertMsgEl: document.getElementById("tripInquiryErrorMessage"),
+      gmailFallbackBtn: document.getElementById("tripInquiryGmailFallbackBtn"),
+      whatsappBtn: document.getElementById("tripInquiryWhatsAppBtn"),
+      fieldsConfig: [
         {
-          el: document.getElementById("fullName"),
+          el: fullNameEl,
           errorId: "fullNameError",
           evt: "input",
           validate: function (val) {
@@ -112,7 +294,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("emailAddress"),
+          el: emailAddressEl,
           errorId: "emailAddressError",
           evt: "input",
           validate: function (val) {
@@ -126,7 +308,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("country"),
+          el: countryEl,
           errorId: "countryError",
           evt: "change",
           validate: function (val) {
@@ -134,7 +316,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("travelers"),
+          el: travelersEl,
           errorId: "travelersError",
           evt: "change",
           validate: function (val) {
@@ -159,7 +341,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("tripDays"),
+          el: tripDaysEl,
           errorId: "tripDaysError",
           evt: ["input", "change"],
           validate: function (val, el) {
@@ -180,19 +362,46 @@ document.addEventListener("DOMContentLoaded", function () {
             return "";
           }
         }
-      ]
-    );
+      ],
+      collectPayload: function () {
+        return {
+          fullName: fullNameEl ? fullNameEl.value.trim() : "",
+          emailAddress: emailAddressEl ? emailAddressEl.value.trim() : "",
+          country: countryEl ? countryEl.value : "",
+          travelers: travelersEl ? travelersEl.value : "",
+          travelDate: travelDateEl ? travelDateEl.value.trim() : "",
+          tripDays: tripDaysEl ? tripDaysEl.value.trim() : "",
+          tripDuration: tripDurationEl ? tripDurationEl.value : "",
+          destinations: getCheckedValues(tripInquiryForm, "destinations"),
+          interests: getCheckedValues(tripInquiryForm, "interests"),
+          specialRequests: specialRequestsEl ? specialRequestsEl.value.trim() : ""
+        };
+      },
+      buildEmailBody: buildTripEmailBody,
+      buildWhatsAppUrl: buildTripWhatsAppUrl
+    });
   }
 
-  // 2. Contact Us Page Form (#contactForm)
+  // 2. Contact Us Page Form (#contactForm on pages/contact.html)
   const contactForm = document.getElementById("contactForm");
   if (contactForm) {
-    setupDemoForm(
-      contactForm,
-      document.getElementById("contactFormSuccess"),
-      [
+    const contactFullNameEl = document.getElementById("contactFullName");
+    const contactEmailEl = document.getElementById("contactEmail");
+    const contactPhoneEl = document.getElementById("contactPhone");
+    const contactDestinationEl = document.getElementById("contactDestination");
+    const contactSubjectEl = document.getElementById("contactSubject");
+    const contactMessageEl = document.getElementById("contactMessage");
+
+    setupInquiryForm({
+      formEl: contactForm,
+      successEl: document.getElementById("contactFormSuccess"),
+      errorAlertEl: document.getElementById("contactFormError"),
+      errorAlertMsgEl: document.getElementById("contactFormErrorMessage"),
+      gmailFallbackBtn: document.getElementById("contactGmailFallbackBtn"),
+      whatsappBtn: document.getElementById("contactWhatsAppBtn"),
+      fieldsConfig: [
         {
-          el: document.getElementById("contactFullName"),
+          el: contactFullNameEl,
           errorId: "contactFullNameError",
           evt: "input",
           validate: function (val) {
@@ -200,7 +409,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("contactEmail"),
+          el: contactEmailEl,
           errorId: "contactEmailError",
           evt: "input",
           validate: function (val) {
@@ -214,7 +423,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("contactSubject"),
+          el: contactSubjectEl,
           errorId: "contactSubjectError",
           evt: "input",
           validate: function (val) {
@@ -222,7 +431,7 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("contactDestination"),
+          el: contactDestinationEl,
           errorId: "contactDestinationError",
           evt: "change",
           validate: function (val) {
@@ -230,14 +439,26 @@ document.addEventListener("DOMContentLoaded", function () {
           }
         },
         {
-          el: document.getElementById("contactMessage"),
+          el: contactMessageEl,
           errorId: "contactMessageError",
           evt: "input",
           validate: function (val) {
             return val.trim() ? "" : "Please enter your message.";
           }
         }
-      ]
-    );
+      ],
+      collectPayload: function () {
+        return {
+          fullName: contactFullNameEl ? contactFullNameEl.value.trim() : "",
+          email: contactEmailEl ? contactEmailEl.value.trim() : "",
+          phone: contactPhoneEl ? contactPhoneEl.value.trim() : "",
+          destination: contactDestinationEl ? contactDestinationEl.value : "",
+          subject: contactSubjectEl ? contactSubjectEl.value.trim() : "",
+          message: contactMessageEl ? contactMessageEl.value.trim() : ""
+        };
+      },
+      buildEmailBody: buildContactEmailBody,
+      buildWhatsAppUrl: buildContactWhatsAppUrl
+    });
   }
 });
